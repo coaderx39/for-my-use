@@ -4932,7 +4932,7 @@ CORE MANNERISMS & ESSENCE:
   // ==========================================
   const renderHabitHub = () => {
     return (
-      <div className="space-y-4 sm:space-y-6 pb-10 animate-in fade-in zoom-in duration-300">
+      <div className="apex-screen apex-screen--home space-y-4 sm:space-y-6 pb-10 animate-in fade-in zoom-in duration-300">
         {/* HERO PROFILE & METRICS CARD (SLEEK MOBILE-FIRST ARCHITECTURE) */}
         <div className={`p-4 sm:p-6 rounded-2xl sm:rounded-3xl relative overflow-hidden shadow-2xl transition-all ${t.header} border ${t.borderAccent}`}>
           <div className="absolute top-0 right-0 w-48 h-48 sm:w-64 sm:h-64 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -5469,7 +5469,7 @@ CORE MANNERISMS & ESSENCE:
     }
 
     return (
-      <div className="space-y-6 pb-20 max-w-2xl mx-auto animate-in slide-in-from-right-4 duration-300">
+      <div className="apex-screen apex-screen--tracker space-y-6 pb-20 max-w-2xl mx-auto animate-in slide-in-from-right-4 duration-300">
         <div className="flex items-center gap-3 sm:gap-4 mb-2 sm:mb-4">
           <button onClick={() => { setHabitRoute("arena"); setUnlockedBlankDate(null); }} className={`p-2 sm:p-3 tap-effect rounded-xl ${t.cardInner} ${t.textMain}`}><ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" /></button>
           <h2 className={`text-lg sm:text-2xl font-black ${t.textMain} ${t.fontHeading}`}>{selectedDate}</h2>
@@ -6414,7 +6414,7 @@ CORE MANNERISMS & ESSENCE:
     const quoteOfTheDay = MORNING_QUOTES[new Date().getDate() % MORNING_QUOTES.length];
 
     return (
-      <div className="space-y-6 sm:space-y-8 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
+      <div className="apex-screen apex-screen--brain-home space-y-6 sm:space-y-8 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
 
         {/* DAILY PROTOCOL QUOTE BANNER */}
         <div className={`p-5 sm:p-7 rounded-3xl relative overflow-hidden shadow-2xl border ${t.cardInner} ${t.borderAccent} hover-lift`}>
@@ -6860,7 +6860,7 @@ CORE MANNERISMS & ESSENCE:
     if (expandedWisdomCategory) {
       const filteredNotes = brain.wisdomNotes.filter((n: any) => n.category === expandedWisdomCategory);
       return (
-        <div className="space-y-4 sm:space-y-6 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
+        <div className="apex-screen apex-screen--wisdom space-y-4 sm:space-y-6 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
           <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
             <button onClick={() => setExpandedWisdomCategory(null)} className={`p-2.5 sm:p-3 tap-effect rounded-xl ${t.btnPrimary}`}><ChevronLeft size={20} className="stroke-[3]"/></button>
             <h2 className={`text-lg sm:text-xl font-black uppercase tracking-widest flex items-center gap-2 ${t.textMain} ${t.fontHeading}`}><FolderOpen size={20} className={t.textAccent} /> {expandedWisdomCategory}</h2>
@@ -6938,7 +6938,7 @@ CORE MANNERISMS & ESSENCE:
     if (expandedVaultCategory) {
       const notesInCat = brain.vaultNotes.filter((n: any) => n.category === expandedVaultCategory);
       return (
-        <div className="space-y-4 sm:space-y-6 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
+        <div className="apex-screen apex-screen--vault space-y-4 sm:space-y-6 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
           <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
             <button onClick={() => setExpandedVaultCategory(null)} className={`p-2.5 sm:p-3 tap-effect rounded-xl ${t.btnPrimary}`}><ChevronLeft size={20} className="stroke-[3]"/></button>
             <h2 className={`text-lg sm:text-xl font-black uppercase tracking-widest flex items-center gap-2 ${t.textMain} ${t.fontHeading}`}><FolderOpen size={20} className={t.textAccent} /> {expandedVaultCategory}</h2>
@@ -7036,7 +7036,7 @@ CORE MANNERISMS & ESSENCE:
       const enabledCount = FEATURE_METADATA.filter((f) => isFeatureEnabled(f.key)).length;
       const grouped = visibleFeatures.reduce((a: Record<string, typeof FEATURE_METADATA>, f) => { (a[f.categoryLabel] ||= []).push(f); return a; }, {});
       return (
-        <div className="space-y-5 max-w-3xl mx-auto pb-24 animate-in fade-in duration-300">
+        <div className="apex-screen apex-screen--settings space-y-5 max-w-3xl mx-auto pb-24 animate-in fade-in duration-300">
           <div className="flex items-center gap-3 sm:gap-4">
             <button onClick={() => setSettingsRoute("menu")} className={`p-2.5 sm:p-3 tap-effect rounded-xl ${t.cardInner} ${t.textMain}`}><ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" /></button>
             <div>
@@ -9816,6 +9816,7 @@ One short, electrifying sentence of raw motivation.`;
       <div className="apex-topbar fixed top-0 left-0 w-full z-40 px-2.5 sm:px-4 pt-[max(env(safe-area-inset-top,0px),0.5rem)] pb-2 bg-black/60 backdrop-blur-2xl border-b border-white/10 flex justify-center items-center">
         <div className={`apex-mode-switch flex w-full max-w-md sm:max-w-lg rounded-2xl sm:rounded-3xl p-1 border shadow-2xl shadow-black/40 ${t.cardInner} ${t.borderAccent}`}>
           <button
+            aria-pressed={appMode === "habit"}
             onClick={() => setAppMode("habit")}
             className={`flex-1 py-1.5 sm:py-2 text-[9px] sm:text-xs font-black uppercase tracking-wider rounded-xl sm:rounded-2xl transition-all duration-300 tap-effect ${
               appMode === 'habit' ? `${t.btnPrimary} shadow-md` : `${t.textMuted} hover:${t.textMain}`
@@ -9825,6 +9826,7 @@ One short, electrifying sentence of raw motivation.`;
           </button>
           {isFeatureEnabled("secondBrain") && (
             <button
+              aria-pressed={appMode === "brain"}
               onClick={() => setAppMode("brain")}
               className={`flex-1 py-1.5 sm:py-2 text-[9px] sm:text-xs font-black uppercase tracking-wider rounded-xl sm:rounded-2xl transition-all duration-300 tap-effect ${
                 appMode === 'brain' ? `${t.btnPrimary} shadow-md` : `${t.textMuted} hover:${t.textMain}`
@@ -9835,6 +9837,7 @@ One short, electrifying sentence of raw motivation.`;
           )}
           {isFeatureEnabled("myKrishna") && (
             <button
+              aria-pressed={appMode === "krishna"}
               onClick={() => setAppMode("krishna")}
               className={`flex-1 py-1.5 sm:py-2 text-[9px] sm:text-xs font-black uppercase tracking-wider rounded-xl sm:rounded-2xl transition-all duration-300 tap-effect ${
                 appMode === 'krishna'
@@ -10087,6 +10090,7 @@ One short, electrifying sentence of raw motivation.`;
                     return (
                       <button
                         key={tab.id}
+                        aria-current={isActive ? "page" : undefined}
                         onClick={() => tab.onClick ? tab.onClick() : setHabitRoute(tab.id)}
                         className={`flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl transition-all duration-200 tap-effect ${
                           isActive
@@ -10250,6 +10254,7 @@ One short, electrifying sentence of raw motivation.`;
                   ].filter((tab: any) => tab.id !== 'urge' || isFeatureEnabled("urgeInterceptor")).map((tab: any) => (
                     <button
                       key={tab.id}
+                      aria-current={brainTab === tab.id ? "page" : undefined}
                       onClick={() => setBrainTab(tab.id)}
                       className={`flex flex-col items-center justify-center gap-0.5 py-1 px-0.5 rounded-xl transition-all duration-200 tap-effect ${
                         brainTab === tab.id
