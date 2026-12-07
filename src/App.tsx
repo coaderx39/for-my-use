@@ -35,61 +35,12 @@ declare const __initial_auth_token: any;
 // OFFICIAL VECTOR APP LOGO (CLEAN & AESTHETIC)
 // ==========================================
 export const AppLogo = ({ className = "w-8 h-8", glow = true }: { className?: string; glow?: boolean }) => (
-  <svg
-    viewBox="0 0 512 512"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={`${className} ${glow ? "drop-shadow-[0_0_12px_rgba(251,191,36,0.5)]" : ""}`}
-  >
-    <defs>
-      <linearGradient id="appLogoGold" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#fff1be" />
-        <stop offset="35%" stopColor="#f5c042" />
-        <stop offset="70%" stopColor="#d98218" />
-        <stop offset="100%" stopColor="#9a4d06" />
-      </linearGradient>
-      <linearGradient id="appLogoAmber" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#ffe494" />
-        <stop offset="100%" stopColor="#e69500" />
-      </linearGradient>
-      <radialGradient id="appLogoCore" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stopColor="#ffffff" />
-        <stop offset="40%" stopColor="#fde047" stopOpacity="0.8" />
-        <stop offset="100%" stopColor="#d97706" stopOpacity="0" />
-      </radialGradient>
-    </defs>
-    {/* Squircle Base */}
-    <rect x="16" y="16" width="480" height="480" rx="120" fill="#0c0d12" stroke="url(#appLogoGold)" strokeWidth="6" />
-    <circle cx="256" cy="246" r="130" fill="url(#appLogoCore)" opacity="0.3" />
-    <circle cx="256" cy="246" r="160" stroke="url(#appLogoGold)" strokeWidth="2" strokeDasharray="14 7" opacity="0.35" />
-    {/* Left Lobe */}
-    <path
-      d="M 240 148 C 214 148, 186 162, 172 186 C 152 200, 142 226, 146 252 C 140 274, 150 298, 170 314 C 188 334, 218 344, 240 344 C 244 344, 246 340, 246 332 C 246 304, 244 276, 244 246 C 244 214, 246 182, 246 160 C 246 152, 244 148, 240 148 Z"
-      stroke="url(#appLogoGold)"
-      strokeWidth="11"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path d="M 174 212 C 192 204, 216 216, 222 232" stroke="url(#appLogoAmber)" strokeWidth="6" strokeLinecap="round" opacity="0.85" />
-    <path d="M 166 266 C 186 260, 212 274, 224 294" stroke="url(#appLogoAmber)" strokeWidth="6" strokeLinecap="round" opacity="0.85" />
-    {/* Right Lobe */}
-    <path
-      d="M 272 148 C 298 148, 326 162, 340 186 C 360 200, 370 226, 366 252 C 372 274, 362 298, 342 314 C 324 334, 294 344, 272 344 C 268 344, 266 340, 266 332 C 266 304, 268 276, 268 246 C 268 214, 266 182, 266 160 C 266 152, 268 148, 272 148 Z"
-      stroke="url(#appLogoGold)"
-      strokeWidth="11"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path d="M 338 212 C 320 204, 296 216, 290 232" stroke="url(#appLogoAmber)" strokeWidth="6" strokeLinecap="round" opacity="0.85" />
-    <path d="M 346 266 C 326 260, 300 274, 288 294" stroke="url(#appLogoAmber)" strokeWidth="6" strokeLinecap="round" opacity="0.85" />
-    {/* Center Star of Clarity */}
-    <line x1="256" y1="170" x2="256" y2="322" stroke="url(#appLogoGold)" strokeWidth="4" strokeLinecap="round" opacity="0.6" />
-    <path d="M 256 218 C 256 238, 264 246, 284 246 C 264 246, 256 254, 256 274 C 256 254, 248 246, 228 246 C 248 246, 256 238, 256 218 Z" fill="url(#appLogoGold)" />
-    <circle cx="256" cy="246" r="4.5" fill="#ffffff" />
-    <circle cx="256" cy="148" r="7" fill="url(#appLogoGold)" />
-    <circle cx="256" cy="344" r="7" fill="url(#appLogoGold)" />
-    <path d="M 264 382 L 246 408 L 258 408 L 248 430 L 274 398 L 260 398 Z" fill="url(#appLogoGold)" />
-  </svg>
+  <img
+    src="/apex-mascot.webp"
+    alt="Apex Mind OS"
+    className={`${className} object-contain ${glow ? "drop-shadow-[0_0_12px_rgba(251,191,36,0.25)]" : ""}`}
+    draggable={false}
+  />
 );
 
 // ==========================================
