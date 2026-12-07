@@ -93,7 +93,7 @@ export const AppLogo = ({ className = "w-8 h-8", glow = true }: { className?: st
 );
 
 // ==========================================
-// THEME ENGINE (31 MINDSET & FLOW STATE THEMES)
+// THEME ENGINE (34 MINDSET & SIGNATURE THEMES)
 // ==========================================
 const THEMES = {
   // --- AESTHETIC & MINDSET THEMES ---
@@ -10238,7 +10238,7 @@ One short, electrifying sentence of raw motivation.`;
               )}
 
               {/* SECOND BRAIN MOBILE BOTTOM NAVIGATION BAR */}
-              <div className={`fixed bottom-0 left-0 w-full border-t z-40 overflow-hidden backdrop-blur-2xl ${t.card} border-white/10`}>
+              <div className={`apex-bottom-nav fixed bottom-0 left-0 w-full border-t z-40 overflow-hidden backdrop-blur-2xl ${t.card} border-white/10`}>
                 <div className="apex-bottom-nav-inner max-w-md sm:max-w-xl mx-auto grid grid-cols-6 px-1 py-1 sm:py-1.5 pb-[calc(env(safe-area-inset-bottom,0px)+6px)]">
                   {[
                     { id: 'dashboard', icon: CalendarIcon, label: 'MISSION' },
