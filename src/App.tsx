@@ -5366,7 +5366,7 @@ CORE MANNERISMS & ESSENCE:
     const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
     return (
-      <div className="space-y-6 pb-20 max-w-xl mx-auto animate-in fade-in duration-300">
+      <div className="apex-screen apex-screen--level-map space-y-6 pb-20 max-w-xl mx-auto animate-in fade-in duration-300">
         <div className="flex items-center gap-3 sm:gap-4 mb-2 sm:mb-4">
           <button onClick={() => setHabitRoute("hub")} className={`p-2 sm:p-3 tap-effect rounded-xl ${t.cardInner} ${t.textMain}`}><ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" /></button>
           <h2 className={`text-lg sm:text-2xl font-black flex items-center gap-2 ${t.textMain} ${t.fontHeading}`}><Swords className={`w-5 h-5 sm:w-6 sm:h-6 ${t.textAccent}`} /> Level Map</h2>
@@ -5684,7 +5684,7 @@ CORE MANNERISMS & ESSENCE:
     const estimatedSessions = Math.max(1, Math.ceil(totalFocusMinutes / 25));
 
     return (
-      <div className="space-y-6 pb-20 max-w-4xl mx-auto animate-in fade-in duration-300">
+      <div className="apex-screen apex-screen--analytics space-y-6 pb-20 max-w-4xl mx-auto animate-in fade-in duration-300">
         {/* Header with Rank Badge */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2 sm:mb-4">
           <div className="flex items-center gap-3 sm:gap-4">
@@ -6256,7 +6256,7 @@ CORE MANNERISMS & ESSENCE:
     const historyItems = allItems.filter((i: any) => i.status !== "active").reverse();
 
     return (
-      <div className="space-y-6 pb-20 max-w-4xl mx-auto animate-in fade-in duration-300">
+      <div className="apex-screen apex-screen--plans space-y-6 pb-20 max-w-4xl mx-auto animate-in fade-in duration-300">
         <div className="flex items-center gap-3 sm:gap-4 mb-2 sm:mb-4">
           <button onClick={() => setHabitRoute("hub")} className={`p-2 sm:p-3 tap-effect rounded-xl ${t.cardInner} ${t.textMain}`}><ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" /></button>
           <h2 className={`text-lg sm:text-2xl font-black flex items-center gap-2 ${t.textMain} ${t.fontHeading}`}><Briefcase className={`w-5 h-5 sm:w-6 sm:h-6 ${t.textAccent}`} /> Ongoing Plan & History</h2>
@@ -7939,7 +7939,7 @@ One short, electrifying sentence of raw motivation.`;
     ];
 
     return (
-      <div className="space-y-4 max-w-3xl mx-auto pb-24 sm:pb-28 animate-in fade-in duration-300">
+      <div className="apex-screen apex-screen--krishna space-y-4 max-w-3xl mx-auto pb-24 sm:pb-28 animate-in fade-in duration-300">
         {/* DIVINE HEADER CARD */}
         <div className="relative overflow-hidden rounded-3xl p-5 sm:p-7 border-2 border-amber-400/40 bg-gradient-to-br from-[#0b1b3a]/95 via-[#081326]/95 to-[#040814]/98 shadow-[0_10px_40px_rgba(0,0,0,0.6),inset_0_0_30px_rgba(251,191,36,0.08)] backdrop-blur-2xl">
           {/* Celestial background radiance */}
