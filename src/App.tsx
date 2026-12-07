@@ -4934,11 +4934,11 @@ CORE MANNERISMS & ESSENCE:
     return (
       <div className="apex-screen apex-screen--home space-y-4 sm:space-y-6 pb-10 animate-in fade-in zoom-in duration-300">
         {/* HERO PROFILE & METRICS CARD (SLEEK MOBILE-FIRST ARCHITECTURE) */}
-        <div className={`p-4 sm:p-6 rounded-2xl sm:rounded-3xl relative overflow-hidden shadow-2xl transition-all ${t.header} border ${t.borderAccent}`}>
+        <div className={`apex-home-hero p-4 sm:p-6 rounded-2xl sm:rounded-3xl relative overflow-hidden shadow-2xl transition-all ${t.header} border ${t.borderAccent}`}>
           <div className="absolute top-0 right-0 w-48 h-48 sm:w-64 sm:h-64 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
 
           {/* Top Profile Row */}
-          <div className="flex items-center justify-between gap-3 relative z-10">
+          <div className="apex-home-profile flex items-center justify-between gap-3 relative z-10">
             <div className="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1">
               <div className={`w-11 h-11 sm:w-14 sm:h-14 flex-shrink-0 rounded-2xl flex items-center justify-center overflow-hidden border shadow-md transition-transform hover:scale-105 ${t.borderAccent} ring-1 ring-current`}>
                 {profile.dp ? (
@@ -4976,7 +4976,7 @@ CORE MANNERISMS & ESSENCE:
           </div>
 
           {/* Balanced 3-Column Metrics Grid (Guaranteed 0 horizontal overflow on mobile) */}
-          <div className="grid grid-cols-4 gap-1.5 sm:gap-3 mt-3.5 pt-3 border-t border-current/15 relative z-10">
+          <div className="apex-home-metrics grid grid-cols-4 gap-1.5 sm:gap-3 mt-3.5 pt-3 border-t border-current/15 relative z-10">
             {/* Star Counter Pill */}
             <div
               onClick={() => setHabitRoute("shop")}
@@ -5047,7 +5047,7 @@ CORE MANNERISMS & ESSENCE:
           {/* Dynamic XP Progress Bar */}
           <div
             onClick={() => isFeatureEnabled("rpgRanks") && setIsRankRoadmapOpen(true)}
-            className="mt-3 cursor-pointer group"
+            className="apex-home-xp mt-3 cursor-pointer group"
             title="Click to view RPG Rank Progression"
           >
             <div className="flex justify-between items-center text-[8px] sm:text-[10px] font-bold uppercase tracking-wider mb-1">
@@ -5152,7 +5152,7 @@ CORE MANNERISMS & ESSENCE:
         })()}
 
         {/* ACTION CARDS GRID (CLEAN 2-COLUMN MOBILE RESPONSIVE) */}
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
+        <div className="apex-home-quick-actions grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
           {/* Focus Chamber */}
           {isFeatureEnabled("focusChamber") && (
           <button
@@ -6414,10 +6414,10 @@ CORE MANNERISMS & ESSENCE:
     const quoteOfTheDay = MORNING_QUOTES[new Date().getDate() % MORNING_QUOTES.length];
 
     return (
-      <div className="apex-screen apex-screen--brain-home space-y-6 sm:space-y-8 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
+      <div className="apex-screen apex-screen--brain-home apex-brain-layout space-y-6 sm:space-y-8 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
 
         {/* DAILY PROTOCOL QUOTE BANNER */}
-        <div className={`p-5 sm:p-7 rounded-3xl relative overflow-hidden shadow-2xl border ${t.cardInner} ${t.borderAccent} hover-lift`}>
+        <div className={`apex-brain-quote p-5 sm:p-7 rounded-3xl relative overflow-hidden shadow-2xl border ${t.cardInner} ${t.borderAccent} hover-lift`}>
           <div className="flex items-center gap-2 mb-3">
             <span className={`text-[10px] sm:text-xs font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${t.badge} flex items-center gap-1.5`}>
               <Zap size={13} className="animate-pulse" /> PROTOCOL INITIATED
@@ -6429,7 +6429,7 @@ CORE MANNERISMS & ESSENCE:
         </div>
 
         {/* GLOBAL DEADLINE & PACE */}
-        <div className={`p-6 sm:p-8 rounded-3xl shadow-2xl border ${t.card} ${t.borderAccent}`}>
+        <div className={`apex-brain-deadline p-6 sm:p-8 rounded-3xl shadow-2xl border ${t.card} ${t.borderAccent}`}>
           <div className={`flex justify-between items-center mb-5 border-b pb-3 ${t.borderAccent}`}>
             <h2 className={`text-xs sm:text-sm font-black uppercase tracking-widest flex items-center gap-2 ${t.textAccent} ${t.fontHeading}`}>
               <Clock size={16} /> GLOBAL DEADLINE & VELOCITY
@@ -9810,10 +9810,17 @@ One short, electrifying sentence of raw motivation.`;
   // TOP BAR & APP WRAPPER (MOBILE-FIRST ARCHITECTURE)
   // ==========================================
   return (
-    <div data-apex-theme={profile.activeTheme || "iosMidnight"} className={`apex-premium-shell min-h-screen ${t.appBg} ${t.fontHeading} transition-colors duration-500 relative overflow-x-hidden`}>
+    <div data-apex-theme={profile.activeTheme || "iosMidnight"} data-apex-mode={appMode} className={`apex-premium-shell min-h-screen ${t.appBg} ${t.fontHeading} transition-colors duration-500 relative overflow-x-hidden`}>
       {/* FLOATING TOP MODE CAPSULE (MOBILE ERGONOMIC) */}
       {/* 🧭 HEADER NAVIGATION BAR (MODULAR & ADAPTIVE) */}
-      <div className="apex-topbar fixed top-0 left-0 w-full z-40 px-2.5 sm:px-4 pt-[max(env(safe-area-inset-top,0px),0.5rem)] pb-2 bg-black/60 backdrop-blur-2xl border-b border-white/10 flex justify-center items-center">
+      <div className="apex-topbar fixed top-0 left-0 w-full z-40 px-2.5 sm:px-4 pt-[max(env(safe-area-inset-top,0px),0.5rem)] pb-2 bg-black/60 backdrop-blur-2xl border-b border-white/10 flex justify-center items-center gap-4">
+        <div className="apex-desktop-brand" aria-label="Apex Mind OS home">
+          <AppLogo className="w-10 h-10" glow={false} />
+          <div className="apex-desktop-brand-copy">
+            <strong>APEX MIND OS</strong>
+            <span>PERSONAL GROWTH WORKSPACE</span>
+          </div>
+        </div>
         <div className={`apex-mode-switch flex w-full max-w-md sm:max-w-lg rounded-2xl sm:rounded-3xl p-1 border shadow-2xl shadow-black/40 ${t.cardInner} ${t.borderAccent}`}>
           <button
             aria-pressed={appMode === "habit"}
