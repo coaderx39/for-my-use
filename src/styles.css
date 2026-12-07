@@ -1400,6 +1400,8 @@ button:active {
 .apex-focus-actions { min-width: 0; }
 
 @media (min-width: 1024px) {
+  .apex-tracker-layout > *,
+  .apex-brain-layout > * { margin-top: 0 !important; }
   .apex-tracker-layout {
     max-width: 1160px !important;
     display: grid;
