@@ -1069,8 +1069,10 @@ button:active {
   --apex-radius-card: 1.35rem;
   --apex-radius-control: 0.95rem;
   --apex-motion: cubic-bezier(0.2, 0.75, 0.25, 1);
-  color-scheme: dark;
+  color-scheme: normal;
 }
+.apex-premium-shell[data-apex-theme="iosMidnight"],
+.apex-premium-shell[data-apex-theme="apexAurora"] { color-scheme: dark; }
 .apex-premium-shell[data-apex-theme="iosPearl"] { color-scheme: light; }
 
 .apex-premium-shell .apex-screen {
