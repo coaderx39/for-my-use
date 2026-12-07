@@ -6437,7 +6437,7 @@ CORE MANNERISMS & ESSENCE:
             <span className={`text-[9px] sm:text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full ${t.badge}`}>STRATEGY ENGINE</span>
           </div>
 
-          <div className="flex justify-between items-end gap-4">
+          <div className="apex-brain-stats flex justify-between items-end gap-4">
             <div className="flex flex-col">
               <label className={`text-[10px] sm:text-xs font-black uppercase tracking-widest mb-1.5 ${t.textMuted} ${t.fontHeading}`}>REMAINING TIMELINE</label>
               <div className={`flex items-baseline gap-2 border-b-2 border-transparent transition-colors focus-within:${t.borderAccent}`}>
@@ -6459,7 +6459,7 @@ CORE MANNERISMS & ESSENCE:
           </div>
 
           {brain.stagingTopics.length > 0 && (
-            <div className={`mt-6 sm:mt-8 p-5 rounded-2xl border ${t.cardInner} ${t.borderAccent} hover-lift`}>
+            <div className={`apex-brain-target mt-6 sm:mt-8 p-5 rounded-2xl border ${t.cardInner} ${t.borderAccent} hover-lift`}>
               <div className="flex justify-between items-center mb-2">
                 <h3 className={`text-[10px] sm:text-xs font-black uppercase tracking-widest ${t.textAccent} ${t.fontHeading}`}>CURRENT STRIKE TARGET</h3>
                 <span className={`text-[9px] sm:text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full ${t.badge} ${t.fontHeading}`}>{brain.stagingTopics[0].category}</span>

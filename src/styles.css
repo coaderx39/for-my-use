@@ -1364,13 +1364,14 @@ button:active {
   .apex-brain-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-    grid-template-areas: "quote quote" "deadline deadline";
+    grid-template-areas: "quote deadline";
     gap: 22px !important;
   }
   .apex-brain-quote { grid-area: quote; }
   .apex-brain-deadline { grid-area: deadline; padding: 34px !important; }
-  .apex-brain-deadline > div:last-child { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .75fr); gap: 22px; align-items: center; }
-  .apex-brain-deadline > div:last-child > div:last-child { min-width: 190px; }
+  .apex-brain-stats { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, .75fr); gap: 22px; align-items: center; }
+  .apex-brain-stats > div:last-child { min-width: 190px; }
+  .apex-brain-target { margin-top: 24px !important; }
   .apex-premium-shell[data-apex-mode="krishna"] .apex-main-viewport { margin-left: 0 !important; width: 100% !important; }
   .apex-premium-shell[data-apex-mode="krishna"] .apex-bottom-nav { display: none !important; }
   .apex-premium-shell[data-apex-mode="krishna"] .apex-topbar { left: 0 !important; width: 100% !important; }
