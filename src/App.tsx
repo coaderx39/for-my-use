@@ -5469,16 +5469,16 @@ CORE MANNERISMS & ESSENCE:
     }
 
     return (
-      <div className="apex-screen apex-screen--tracker space-y-6 pb-20 max-w-2xl mx-auto animate-in slide-in-from-right-4 duration-300">
-        <div className="flex items-center gap-3 sm:gap-4 mb-2 sm:mb-4">
+      <div className="apex-screen apex-screen--tracker apex-tracker-layout space-y-6 pb-20 max-w-2xl mx-auto animate-in slide-in-from-right-4 duration-300">
+        <div className="apex-tracker-header flex items-center gap-3 sm:gap-4 mb-2 sm:mb-4">
           <button onClick={() => { setHabitRoute("arena"); setUnlockedBlankDate(null); }} className={`p-2 sm:p-3 tap-effect rounded-xl ${t.cardInner} ${t.textMain}`}><ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" /></button>
           <h2 className={`text-lg sm:text-2xl font-black ${t.textMain} ${t.fontHeading}`}>{selectedDate}</h2>
           {isToday && <span className={`text-[8px] sm:text-[10px] px-2.5 py-1 font-black tracking-widest uppercase rounded-full ${t.badge} ${t.textAccent} ${t.fontHeading}`}>Active Level</span>}
         </div>
 
-        <div className={`p-5 sm:p-7 rounded-3xl shadow-2xl border ${t.card} ${isPunished ? 'border-red-500/60 bg-red-950/20' : t.borderAccent}`}>
+        <div className={`apex-tracker-card p-5 sm:p-7 rounded-3xl shadow-2xl border ${t.card} ${isPunished ? 'border-red-500/60 bg-red-950/20' : t.borderAccent}`}>
           {/* Progress Header */}
-          <div className="mb-5 sm:mb-6">
+          <div className="apex-tracker-progress mb-5 sm:mb-6">
             <div className={`flex justify-between text-[10px] sm:text-xs font-black mb-2 uppercase tracking-wider ${t.textMain} ${t.fontHeading}`}>
               <span className={`flex items-center gap-1.5 ${t.textMuted}`}><Target size={14} className={t.textAccent} /> Daily Completion</span>
               <span className={t.textAccent}>{xCount} / {maxTasks} ({progressPercent}%)</span>
@@ -5489,7 +5489,7 @@ CORE MANNERISMS & ESSENCE:
           </div>
 
           {/* Task List */}
-          <div className="space-y-3">
+          <div className="apex-tracker-tasks space-y-3">
             {activeTasksToDisplay.map((task: any) => {
               const status = currentDayData.tasks[task.id];
               const canInteract = isToday || (isPast && isEraserActive && status === "O") || isBlankDayUnlocked;
@@ -5524,7 +5524,7 @@ CORE MANNERISMS & ESSENCE:
           </div>
 
           {/* Willpower Star Claim Box */}
-          <div className={`mt-5 sm:mt-6 p-4 sm:p-5 rounded-2xl border transition-all flex flex-col sm:flex-row items-center justify-between gap-4 ${t.cardInner} ${currentDayData.star ? 'border-yellow-400 bg-yellow-400/10 glow-gold-pulse' : 'border-white/10'}`}>
+          <div className={`apex-tracker-star mt-5 sm:mt-6 p-4 sm:p-5 rounded-2xl border transition-all flex flex-col sm:flex-row items-center justify-between gap-4 ${t.cardInner} ${currentDayData.star ? 'border-yellow-400 bg-yellow-400/10 glow-gold-pulse' : 'border-white/10'}`}>
             <div className="flex items-center gap-3">
               <span className="text-3xl animate-float">⭐</span>
               <div>
@@ -5543,7 +5543,7 @@ CORE MANNERISMS & ESSENCE:
         </div>
 
         {/* Daily Summary Card */}
-        <div className={`p-4 sm:p-6 rounded-3xl shadow-xl border ${t.cardInner} ${t.borderAccent}`}>
+        <div className={`apex-tracker-reflection p-4 sm:p-6 rounded-3xl shadow-xl border ${t.cardInner} ${t.borderAccent}`}>
           <div className="flex items-center justify-between mb-3">
             <h3 className={`font-black flex items-center gap-2 text-xs sm:text-sm uppercase tracking-wider ${t.textAccent} ${t.fontHeading}`}><BookOpen size={16} /> Daily Reflection & Notes</h3>
             <button onClick={() => { saveDayData(selectedDate, currentDayData.tasks, currentDayData.reasonForO, summaryInput, currentDayData.star, activeTasksToDisplay); showMessage("Summary Saved! 📝"); }} disabled={!(isToday || isBlankDayUnlocked)} className={`px-3 py-1.5 text-[9px] sm:text-xs font-black uppercase rounded-lg tap-effect ${t.btnPrimary} ${t.fontHeading}`}>SAVE</button>
@@ -5684,9 +5684,9 @@ CORE MANNERISMS & ESSENCE:
     const estimatedSessions = Math.max(1, Math.ceil(totalFocusMinutes / 25));
 
     return (
-      <div className="apex-screen apex-screen--analytics space-y-6 pb-20 max-w-4xl mx-auto animate-in fade-in duration-300">
+      <div className="apex-screen apex-screen--analytics apex-analytics-layout space-y-6 pb-20 max-w-4xl mx-auto animate-in fade-in duration-300">
         {/* Header with Rank Badge */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2 sm:mb-4">
+        <div className="apex-analytics-header flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2 sm:mb-4">
           <div className="flex items-center gap-3 sm:gap-4">
             <button onClick={() => setHabitRoute("hub")} className={`p-2 sm:p-3 tap-effect rounded-xl ${t.cardInner} ${t.textMain}`}>
               <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -5719,7 +5719,7 @@ CORE MANNERISMS & ESSENCE:
         </div>
 
         {/* 4-TAB NAVIGATION BAR */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-black/40 border border-white/10 backdrop-blur-md">
+        <div className="apex-analytics-tabs grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-black/40 border border-white/10 backdrop-blur-md">
           <button
             onClick={() => setAnalyticsTab("heatmap")}
             className={`py-2.5 px-3 rounded-xl font-black text-[10px] sm:text-xs uppercase tracking-wider transition-all tap-effect flex items-center justify-center gap-1.5 ${
@@ -5769,7 +5769,7 @@ CORE MANNERISMS & ESSENCE:
         {analyticsTab === "heatmap" && (
           <div className="space-y-6 animate-in fade-in duration-200">
             {/* 4 STREAK & CONSISTENCY KPI TILES */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+            <div className="apex-analytics-kpis grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
               <div className={`p-4 sm:p-5 rounded-3xl relative overflow-hidden shadow-xl ${t.cardInner} border border-orange-500/40 hover-lift`}>
                 <div className="absolute -right-3 -bottom-3 opacity-10 text-orange-500"><Flame size={75} /></div>
                 <span className="text-orange-400 font-black flex items-center gap-1.5 mb-1 uppercase tracking-wider text-[9px] sm:text-xs">
@@ -7597,7 +7597,6 @@ CORE MANNERISMS & ESSENCE:
     setBox2Input("");
     showMessage("🏆 Logged in Box 2: Victory registered! Keep crushing it.");
   };
-
   const removeBox2Achievement = (index: number) => {
     const current = getSelectedTwoBox();
     const updated = {
@@ -10286,13 +10285,13 @@ One short, electrifying sentence of raw motivation.`;
       {/* 1. FOCUS CHAMBER & DEEP WORK MODAL */}
       {/* ========================================== */}
       {isFeatureEnabled("focusChamber") && focusState.isOpen && (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/85 backdrop-blur-2xl animate-in fade-in duration-300">
-          <div className={`w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl border-2 ${t.card} ${t.borderAccent} relative overflow-hidden flex flex-col justify-between`}>
+        <div className="apex-focus-overlay fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/85 backdrop-blur-2xl animate-in fade-in duration-300">
+          <div className={`apex-focus-panel w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl border-2 ${t.card} ${t.borderAccent} relative overflow-hidden flex flex-col justify-between`}>
             {/* Ambient Background Glow */}
             <div className="absolute top-0 right-0 w-48 h-48 bg-current opacity-10 rounded-full blur-3xl pointer-events-none -mr-16 -mt-16"></div>
 
             {/* Header / Mode Picker */}
-            <div>
+            <div className="apex-focus-content">
               <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
                 <div className="flex items-center gap-2">
                   <div className={`p-2 rounded-xl border ${t.cardInner} ${t.borderAccent}`}>
@@ -10469,7 +10468,7 @@ One short, electrifying sentence of raw motivation.`;
             </div>
 
             {/* Action Buttons */}
-            <div>
+            <div className="apex-focus-actions">
               <div className="flex items-center gap-3 mb-4">
                 <button
                   onClick={() => setFocusState((prev) => ({ ...prev, isRunning: !prev.isRunning }))}

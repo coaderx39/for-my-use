@@ -1386,3 +1386,64 @@ button:active {
   .apex-brain-layout { gap: 14px !important; }
   .apex-brain-deadline { padding: 18px !important; }
 }
+
+
+/* SCREEN COMPOSITION — TRACKER, ANALYTICS & FOCUS */
+.apex-analytics-layout { max-width: 1180px !important; }
+.apex-analytics-tabs { position: sticky; top: 88px; z-index: 20; }
+.apex-tracker-card { min-width: 0; }
+.apex-tracker-tasks { min-width: 0; }
+.apex-tracker-reflection textarea { min-height: 180px; }
+.apex-focus-overlay { overflow-y: auto; }
+.apex-focus-panel { min-height: min(680px, calc(100dvh - 32px)); }
+.apex-focus-content { min-width: 0; }
+.apex-focus-actions { min-width: 0; }
+
+@media (min-width: 1024px) {
+  .apex-tracker-layout {
+    max-width: 1160px !important;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
+    grid-template-areas: "header header" "card reflection";
+    align-items: start;
+    gap: 22px !important;
+  }
+  .apex-tracker-header { grid-area: header; }
+  .apex-tracker-card { grid-area: card; padding: 28px !important; }
+  .apex-tracker-reflection { grid-area: reflection; position: sticky; top: 104px; }
+  .apex-tracker-reflection textarea { min-height: 280px; }
+  .apex-tracker-star { align-items: flex-start !important; flex-direction: column !important; }
+  .apex-tracker-star button { width: 100% !important; }
+  .apex-analytics-layout { max-width: 1240px !important; }
+  .apex-analytics-header { align-items: center; }
+  .apex-analytics-tabs { top: 88px; display: flex !important; justify-content: flex-start; padding: 7px !important; }
+  .apex-analytics-tabs button { min-width: 170px; }
+  .apex-analytics-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .apex-focus-overlay { padding: 28px !important; }
+  .apex-focus-panel {
+    width: min(100%, 1080px) !important;
+    max-width: 1080px !important;
+    min-height: min(720px, calc(100dvh - 56px));
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 34px;
+    align-items: center;
+    padding: 36px !important;
+  }
+  .apex-focus-content { grid-column: 1; }
+  .apex-focus-actions {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: stretch;
+    justify-content: center;
+    border-left: 1px solid var(--apex-line);
+    padding-left: 28px;
+  }
+  .apex-focus-actions > div:first-child { display: flex; flex-direction: column; gap: 12px; }
+  .apex-focus-actions > div:first-child button { width: 100%; min-height: 52px; }
+}
+@media (max-width: 640px) {
+  .apex-focus-panel { padding: 18px !important; border-radius: 24px !important; }
+  .apex-analytics-tabs { top: 66px; }
+  .apex-tracker-reflection textarea { min-height: 120px; }
+}
