@@ -6409,7 +6409,7 @@ CORE MANNERISMS & ESSENCE:
 
             <div className={`text-right p-3 sm:p-4 rounded-2xl border ${t.cardInner} ${t.borderAccent}`}>
               <p className={`text-[9px] sm:text-[10px] tracking-widest font-black uppercase mb-1 ${t.textMuted} ${t.fontHeading}`}>PACE DETECTOR</p>
-              <p className={`text-xl sm:text-3xl font-black ${paceStatus.color} ${t.fontHeading}`}>{pace} <span className="text-[10px] sm:text-xs font-normal">CH/DAY</span></p>
+              <p className={`text-xl sm:text-3xl font-black ${paceStatus.color} ${t.fontHeading}`}>{Number(pace.toFixed(3))} <span className="text-[10px] sm:text-xs font-normal">CH/DAY</span></p>
               <span className={`text-[9px] sm:text-[10px] font-black uppercase tracking-widest mt-1 inline-block px-2 py-0.5 rounded-full ${paceStatus.color} bg-current/10 ${t.fontHeading}`}>{paceStatus.text}</span>
             </div>
           </div>
