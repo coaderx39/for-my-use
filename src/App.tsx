@@ -5555,7 +5555,7 @@ CORE MANNERISMS & ESSENCE:
   };
 
   const renderShop = () => (
-    <div className="space-y-6 pb-20 max-w-4xl mx-auto animate-in fade-in duration-300">
+    <div className="apex-screen apex-screen--shop space-y-6 pb-20 max-w-4xl mx-auto animate-in fade-in duration-300">
       <div className="flex items-center gap-3 sm:gap-4 mb-2 sm:mb-4">
         <button onClick={() => setHabitRoute("hub")} className={`p-2 sm:p-3 tap-effect rounded-xl ${t.cardInner} ${t.textMain}`}><ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" /></button>
         <h2 className={`text-lg sm:text-2xl font-black flex items-center gap-2 ${t.textMain} ${t.fontHeading}`}><ShoppingCart className={`w-5 h-5 sm:w-6 sm:h-6 ${t.textAccent}`} /> Reward Shop</h2>
@@ -6321,7 +6321,7 @@ CORE MANNERISMS & ESSENCE:
   };
 
   const renderVault = () => (
-    <div className="space-y-6 max-w-xl mx-auto pb-20 animate-in fade-in duration-300">
+    <div className="apex-screen apex-screen--data-vault space-y-6 max-w-xl mx-auto pb-20 animate-in fade-in duration-300">
       <div className="flex items-center gap-3 sm:gap-4 mb-2 sm:mb-4">
         <button onClick={() => setHabitRoute("hub")} className={`p-2 sm:p-3 tap-effect rounded-xl ${t.cardInner} ${t.textMain}`}><ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" /></button>
         <h2 className={`text-lg sm:text-2xl font-black flex items-center gap-2 ${t.textMain} ${t.fontHeading}`}><Download className={`w-5 h-5 sm:w-6 sm:h-6 ${t.textAccent}`} /> Data Vault</h2>
@@ -6347,7 +6347,7 @@ CORE MANNERISMS & ESSENCE:
   );
 
   const renderCoach = () => (
-    <div className="flex flex-col h-[75vh] max-w-2xl mx-auto animate-in fade-in duration-300">
+    <div className="apex-screen apex-screen--coach flex flex-col h-[75vh] max-w-2xl mx-auto animate-in fade-in duration-300">
       <div className="flex items-center justify-between gap-3 sm:gap-4 mb-2 sm:mb-4">
         <div className="flex items-center gap-3 sm:gap-4">
           <button onClick={() => setHabitRoute("hub")} className={`p-2 sm:p-3 tap-effect rounded-xl ${t.cardInner} ${t.textMain}`}><ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" /></button>
@@ -6655,7 +6655,7 @@ CORE MANNERISMS & ESSENCE:
   };
 
   const renderBrainStudy = () => (
-    <div className="space-y-6 sm:space-y-8 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
+    <div className="apex-screen apex-screen--study-queue space-y-6 sm:space-y-8 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
       <div className={`p-4 sm:p-7 rounded-2xl sm:rounded-3xl shadow-2xl border ${t.card} ${t.borderAccent}`}>
         <div className={`flex justify-between items-center mb-4 sm:mb-6 border-b pb-3 ${t.borderAccent}`}>
            <h3 className={`font-black uppercase tracking-widest flex items-center gap-2 text-xs sm:text-sm ${t.textAccent} ${t.fontHeading}`}>
@@ -6790,7 +6790,7 @@ CORE MANNERISMS & ESSENCE:
   );
 
   const renderBrainHistory = () => (
-    <div className="space-y-6 sm:space-y-8 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
+    <div className="apex-screen apex-screen--study-history space-y-6 sm:space-y-8 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
       <div className={`p-5 sm:p-7 rounded-3xl shadow-2xl border ${t.card} ${t.borderAccent}`}>
         <h3 className={`font-black uppercase tracking-widest mb-5 sm:mb-6 flex items-center gap-2 text-xs sm:text-sm border-b pb-3 ${t.textAccent} ${t.fontHeading} ${t.borderAccent}`}>
           <History size={16} /> ONGOING SPACED REPETITION CYCLES
@@ -7261,7 +7261,7 @@ CORE MANNERISMS & ESSENCE:
   };
 
   const renderBrainUrge = () => (
-    <div className="space-y-8 sm:space-y-10 pb-20 pt-4 text-center max-w-md mx-auto animate-in fade-in duration-300">
+    <div className="apex-screen apex-screen--urge space-y-8 sm:space-y-10 pb-20 pt-4 text-center max-w-md mx-auto animate-in fade-in duration-300">
       <h2 className={`text-xl sm:text-2xl font-black uppercase tracking-widest flex justify-center items-center gap-2 sm:gap-3 ${t.textMain} ${t.fontHeading}`}><ShieldAlert className={`${t.textAccent} stroke-[3]`} size={28} /> INTERCEPTOR</h2>
       <p className={`font-black uppercase tracking-widest text-[9px] sm:text-[10px] px-4 sm:px-8 leading-relaxed ${t.textMuted} ${t.fontHeading}`}>Trigger this emergency protocol if you are about to break discipline. A friction timer will cool your impulse.</p>
 
