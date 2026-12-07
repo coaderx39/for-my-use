@@ -294,6 +294,50 @@ const THEMES = {
     fontHeading: 'font-mono uppercase tracking-widest font-black', borderAccent: 'border-[#fee500]', badge: 'bg-[#fee500] text-black font-mono font-black px-2'
   },
 
+  // --- APEX SIGNATURE COLLECTION: QUIET, PREMIUM, FOCUSED ---
+  iosMidnight: {
+    id: 'iosMidnight', name: 'Midnight Glass',
+    desc: 'A calm, premium dark interface for everyday focus',
+    appBg: 'bg-[#090d16] text-[#edf2ff] font-sans selection:bg-[#7c9cff] selection:text-[#07101f]',
+    devBar: 'bg-[#111827] text-[#eaf0ff] border-b border-white/10 font-medium',
+    header: 'bg-[#111827]/95 text-[#edf2ff] border border-white/10 shadow-xl rounded-3xl',
+    card: 'bg-[#111827] border border-white/[0.08] shadow-lg rounded-3xl',
+    cardInner: 'bg-[#182235] border border-white/[0.08] hover:border-[#8aa7ff]/35 transition-all rounded-2xl',
+    textMain: 'text-[#edf2ff]', textMuted: 'text-[#8d9bb5]', textAccent: 'text-[#9bb4ff]', textWarning: 'text-[#f2c879]',
+    input: 'bg-[#0c1422] border border-white/10 text-[#edf2ff] placeholder:text-[#71809a] focus:border-[#829fff] rounded-2xl px-4',
+    btnPrimary: 'bg-[#8da8ff] text-[#091326] hover:bg-[#a9bcff] shadow-md rounded-2xl font-bold transition-all',
+    btnWarning: 'bg-[#26334a] text-[#d8e2ff] border border-white/10 hover:bg-[#34435e] rounded-2xl font-semibold',
+    fontHeading: 'font-sans tracking-tight', borderAccent: 'border-white/10', badge: 'bg-[#263653] text-[#c6d5ff] border border-white/10 rounded-full'
+  },
+  iosPearl: {
+    id: 'iosPearl', name: 'Pearl Minimal',
+    desc: 'Bright, airy surfaces with quiet indigo accents',
+    appBg: 'bg-[#f4f6fb] text-[#182033] font-sans selection:bg-[#c9d5ff] selection:text-[#182033]',
+    devBar: 'bg-white text-[#182033] border-b border-[#e6eaf2] font-medium',
+    header: 'bg-white text-[#182033] border border-[#e6eaf2] shadow-sm rounded-3xl',
+    card: 'bg-white border border-[#e6eaf2] shadow-sm rounded-3xl',
+    cardInner: 'bg-[#f8f9fd] border border-[#e8ebf4] hover:border-[#c4cef0] transition-all rounded-2xl',
+    textMain: 'text-[#182033]', textMuted: 'text-[#7c879c]', textAccent: 'text-[#536fd1]', textWarning: 'text-[#a66b16]',
+    input: 'bg-white border border-[#dfe4ef] text-[#182033] placeholder:text-[#9aa4b6] focus:border-[#7188df] rounded-2xl px-4',
+    btnPrimary: 'bg-[#536fd1] text-white hover:bg-[#405cc0] shadow-sm rounded-2xl font-bold transition-all',
+    btnWarning: 'bg-[#edf0fa] text-[#42517a] border border-[#dfe4ef] hover:bg-[#e2e7f6] rounded-2xl font-semibold',
+    fontHeading: 'font-sans tracking-tight', borderAccent: 'border-[#e2e7f0]', badge: 'bg-[#edf0fa] text-[#4257a2] border border-[#dfe4ef] rounded-full'
+  },
+  apexAurora: {
+    id: 'apexAurora', name: 'Aurora Flow',
+    desc: 'Deep ocean tones with a restrained electric glow',
+    appBg: 'bg-[#07131a] text-[#e5f8f5] font-sans selection:bg-[#55d6c2] selection:text-[#06201d]',
+    devBar: 'bg-[#0d242b] text-[#d9fff8] border-b border-[#55d6c2]/20 font-medium',
+    header: 'bg-gradient-to-br from-[#102b32] to-[#10202c] text-[#e5f8f5] border border-[#55d6c2]/15 shadow-xl rounded-3xl',
+    card: 'bg-[#0d2029] border border-[#55d6c2]/15 shadow-lg rounded-3xl',
+    cardInner: 'bg-[#12303a] border border-[#55d6c2]/10 hover:border-[#55d6c2]/35 transition-all rounded-2xl',
+    textMain: 'text-[#e5f8f5]', textMuted: 'text-[#81a9a7]', textAccent: 'text-[#6de0cd]', textWarning: 'text-[#f4c77a]',
+    input: 'bg-[#081920] border border-[#55d6c2]/20 text-[#e5f8f5] placeholder:text-[#648985] focus:border-[#6de0cd] rounded-2xl px-4',
+    btnPrimary: 'bg-[#6de0cd] text-[#06201d] hover:bg-[#8aebdc] shadow-md rounded-2xl font-bold transition-all',
+    btnWarning: 'bg-[#183a42] text-[#b6f3e9] border border-[#55d6c2]/20 hover:bg-[#214b53] rounded-2xl font-semibold',
+    fontHeading: 'font-sans tracking-tight', borderAccent: 'border-[#55d6c2]/15', badge: 'bg-[#183a42] text-[#b6f3e9] border border-[#55d6c2]/20 rounded-full'
+  },
+
   // --- CLASSIC & POP CULTURE THEMES ---
   titan: {
     id: 'titan', name: 'Mad Titan',
@@ -1742,7 +1786,7 @@ export default function App() {
       geminiKey: local.geminiKey || oldV4.groqKey || "",
       inventory: Array.isArray(local.inventory) ? local.inventory : [],
       dp: local.dp || oldV4.profilePic || "",
-      activeTheme: local.activeTheme || oldV4.activeTheme || "brutalist",
+      activeTheme: local.activeTheme || oldV4.activeTheme || "iosMidnight",
       customTasks: Array.isArray(local.customTasks) && local.customTasks.length > 0 ? local.customTasks : DEFAULT_TASKS,
       customShopItems: ensureShopItems(local.customShopItems),
       enabledFeatures: {
@@ -9766,11 +9810,11 @@ One short, electrifying sentence of raw motivation.`;
   // TOP BAR & APP WRAPPER (MOBILE-FIRST ARCHITECTURE)
   // ==========================================
   return (
-    <div className={`min-h-screen ${t.appBg} ${t.fontHeading} transition-colors duration-500 relative overflow-x-hidden`}>
+    <div data-apex-theme={profile.activeTheme || "iosMidnight"} className={`apex-premium-shell min-h-screen ${t.appBg} ${t.fontHeading} transition-colors duration-500 relative overflow-x-hidden`}>
       {/* FLOATING TOP MODE CAPSULE (MOBILE ERGONOMIC) */}
       {/* 🧭 HEADER NAVIGATION BAR (MODULAR & ADAPTIVE) */}
-      <div className="fixed top-0 left-0 w-full z-40 px-2.5 sm:px-4 pt-[max(env(safe-area-inset-top,0px),0.5rem)] pb-2 bg-black/60 backdrop-blur-2xl border-b border-white/10 flex justify-center items-center">
-        <div className={`flex w-full max-w-md sm:max-w-lg rounded-2xl sm:rounded-3xl p-1 border shadow-2xl shadow-black/40 ${t.cardInner} ${t.borderAccent}`}>
+      <div className="apex-topbar fixed top-0 left-0 w-full z-40 px-2.5 sm:px-4 pt-[max(env(safe-area-inset-top,0px),0.5rem)] pb-2 bg-black/60 backdrop-blur-2xl border-b border-white/10 flex justify-center items-center">
+        <div className={`apex-mode-switch flex w-full max-w-md sm:max-w-lg rounded-2xl sm:rounded-3xl p-1 border shadow-2xl shadow-black/40 ${t.cardInner} ${t.borderAccent}`}>
           <button
             onClick={() => setAppMode("habit")}
             className={`flex-1 py-1.5 sm:py-2 text-[9px] sm:text-xs font-black uppercase tracking-wider rounded-xl sm:rounded-2xl transition-all duration-300 tap-effect ${
@@ -9998,7 +10042,7 @@ One short, electrifying sentence of raw motivation.`;
       })()}
 
       {/* MAIN VIEWPORT CONTAINER WITH RESPONSIVE SAFE-AREA PADDING */}
-      <div className="w-full max-w-4xl mx-auto px-3 sm:px-5 pt-20 sm:pt-24 pb-[calc(env(safe-area-inset-bottom,0px)+5.5rem)] relative">
+      <div className="apex-main-viewport w-full max-w-6xl mx-auto px-3 sm:px-5 pt-20 sm:pt-24 pb-[calc(env(safe-area-inset-bottom,0px)+6.5rem)] relative">
         {errorMsg && (
           <div className={`w-full p-3 sm:p-4 mb-4 rounded-2xl flex items-start gap-2.5 shadow-2xl text-[10px] sm:text-xs uppercase tracking-widest bg-red-900/90 backdrop-blur-xl text-white ${t.fontHeading} border border-red-500/40`}>
             <AlertTriangle size={16} className="sm:size-5 mt-0.5 flex-shrink-0 text-red-300" />
@@ -10021,8 +10065,8 @@ One short, electrifying sentence of raw motivation.`;
               {isFeatureEnabled("aiCoach") && habitRoute === "coach" && renderCoach()}
 
               {/* HABIT OS MOBILE BOTTOM NAVIGATION BAR */}
-              <div className={`fixed bottom-0 left-0 w-full border-t z-40 overflow-hidden backdrop-blur-2xl ${t.card} border-white/10`}>
-                <div className="max-w-md sm:max-w-lg mx-auto grid grid-cols-5 px-1 py-1 sm:py-1.5 pb-[calc(env(safe-area-inset-bottom,0px)+6px)]">
+              <div className={`apex-bottom-nav fixed bottom-0 left-0 w-full border-t z-40 overflow-hidden backdrop-blur-2xl ${t.card} border-white/10`}>
+                <div className="apex-bottom-nav-inner max-w-md sm:max-w-lg mx-auto grid grid-cols-5 px-1 py-1 sm:py-1.5 pb-[calc(env(safe-area-inset-bottom,0px)+6px)]">
                   {[
                     { id: 'hub', icon: Trophy, label: 'HUB' },
                     { id: 'arena', icon: Swords, label: 'ARENA', featureKey: "levelMap" },
@@ -10195,7 +10239,7 @@ One short, electrifying sentence of raw motivation.`;
 
               {/* SECOND BRAIN MOBILE BOTTOM NAVIGATION BAR */}
               <div className={`fixed bottom-0 left-0 w-full border-t z-40 overflow-hidden backdrop-blur-2xl ${t.card} border-white/10`}>
-                <div className="max-w-md sm:max-w-xl mx-auto grid grid-cols-6 px-1 py-1 sm:py-1.5 pb-[calc(env(safe-area-inset-bottom,0px)+6px)]">
+                <div className="apex-bottom-nav-inner max-w-md sm:max-w-xl mx-auto grid grid-cols-6 px-1 py-1 sm:py-1.5 pb-[calc(env(safe-area-inset-bottom,0px)+6px)]">
                   {[
                     { id: 'dashboard', icon: CalendarIcon, label: 'MISSION' },
                     { id: 'study', icon: Activity, label: 'QUEUE' },
