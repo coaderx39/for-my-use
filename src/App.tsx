@@ -35,65 +35,16 @@ declare const __initial_auth_token: any;
 // OFFICIAL VECTOR APP LOGO (CLEAN & AESTHETIC)
 // ==========================================
 export const AppLogo = ({ className = "w-8 h-8", glow = true }: { className?: string; glow?: boolean }) => (
-  <svg
-    viewBox="0 0 512 512"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={`${className} ${glow ? "drop-shadow-[0_0_12px_rgba(251,191,36,0.5)]" : ""}`}
-  >
-    <defs>
-      <linearGradient id="appLogoGold" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#fff1be" />
-        <stop offset="35%" stopColor="#f5c042" />
-        <stop offset="70%" stopColor="#d98218" />
-        <stop offset="100%" stopColor="#9a4d06" />
-      </linearGradient>
-      <linearGradient id="appLogoAmber" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#ffe494" />
-        <stop offset="100%" stopColor="#e69500" />
-      </linearGradient>
-      <radialGradient id="appLogoCore" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stopColor="#ffffff" />
-        <stop offset="40%" stopColor="#fde047" stopOpacity="0.8" />
-        <stop offset="100%" stopColor="#d97706" stopOpacity="0" />
-      </radialGradient>
-    </defs>
-    {/* Squircle Base */}
-    <rect x="16" y="16" width="480" height="480" rx="120" fill="#0c0d12" stroke="url(#appLogoGold)" strokeWidth="6" />
-    <circle cx="256" cy="246" r="130" fill="url(#appLogoCore)" opacity="0.3" />
-    <circle cx="256" cy="246" r="160" stroke="url(#appLogoGold)" strokeWidth="2" strokeDasharray="14 7" opacity="0.35" />
-    {/* Left Lobe */}
-    <path
-      d="M 240 148 C 214 148, 186 162, 172 186 C 152 200, 142 226, 146 252 C 140 274, 150 298, 170 314 C 188 334, 218 344, 240 344 C 244 344, 246 340, 246 332 C 246 304, 244 276, 244 246 C 244 214, 246 182, 246 160 C 246 152, 244 148, 240 148 Z"
-      stroke="url(#appLogoGold)"
-      strokeWidth="11"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path d="M 174 212 C 192 204, 216 216, 222 232" stroke="url(#appLogoAmber)" strokeWidth="6" strokeLinecap="round" opacity="0.85" />
-    <path d="M 166 266 C 186 260, 212 274, 224 294" stroke="url(#appLogoAmber)" strokeWidth="6" strokeLinecap="round" opacity="0.85" />
-    {/* Right Lobe */}
-    <path
-      d="M 272 148 C 298 148, 326 162, 340 186 C 360 200, 370 226, 366 252 C 372 274, 362 298, 342 314 C 324 334, 294 344, 272 344 C 268 344, 266 340, 266 332 C 266 304, 268 276, 268 246 C 268 214, 266 182, 266 160 C 266 152, 268 148, 272 148 Z"
-      stroke="url(#appLogoGold)"
-      strokeWidth="11"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path d="M 338 212 C 320 204, 296 216, 290 232" stroke="url(#appLogoAmber)" strokeWidth="6" strokeLinecap="round" opacity="0.85" />
-    <path d="M 346 266 C 326 260, 300 274, 288 294" stroke="url(#appLogoAmber)" strokeWidth="6" strokeLinecap="round" opacity="0.85" />
-    {/* Center Star of Clarity */}
-    <line x1="256" y1="170" x2="256" y2="322" stroke="url(#appLogoGold)" strokeWidth="4" strokeLinecap="round" opacity="0.6" />
-    <path d="M 256 218 C 256 238, 264 246, 284 246 C 264 246, 256 254, 256 274 C 256 254, 248 246, 228 246 C 248 246, 256 238, 256 218 Z" fill="url(#appLogoGold)" />
-    <circle cx="256" cy="246" r="4.5" fill="#ffffff" />
-    <circle cx="256" cy="148" r="7" fill="url(#appLogoGold)" />
-    <circle cx="256" cy="344" r="7" fill="url(#appLogoGold)" />
-    <path d="M 264 382 L 246 408 L 258 408 L 248 430 L 274 398 L 260 398 Z" fill="url(#appLogoGold)" />
-  </svg>
+  <img
+    src="/apex-mascot.webp"
+    alt="Apex Mind OS"
+    className={`${className} object-contain ${glow ? "drop-shadow-[0_0_12px_rgba(251,191,36,0.25)]" : ""}`}
+    draggable={false}
+  />
 );
 
 // ==========================================
-// THEME ENGINE (31 MINDSET & FLOW STATE THEMES)
+// THEME ENGINE (34 MINDSET & SIGNATURE THEMES)
 // ==========================================
 const THEMES = {
   // --- AESTHETIC & MINDSET THEMES ---
@@ -292,6 +243,50 @@ const THEMES = {
     btnPrimary: 'bg-[#fee500] text-black border-2 border-[#fee500] hover:bg-[#00f0ff] hover:border-[#00f0ff] shadow-[0_0_20px_rgba(254,229,0,0.6)] rounded-none font-black uppercase tracking-widest',
     btnWarning: 'bg-[#0d0d14] text-[#00f0ff] border-2 border-[#00f0ff] hover:bg-[#00f0ff] hover:text-black rounded-none font-black uppercase',
     fontHeading: 'font-mono uppercase tracking-widest font-black', borderAccent: 'border-[#fee500]', badge: 'bg-[#fee500] text-black font-mono font-black px-2'
+  },
+
+  // --- APEX SIGNATURE COLLECTION: QUIET, PREMIUM, FOCUSED ---
+  iosMidnight: {
+    id: 'iosMidnight', name: 'Midnight Glass',
+    desc: 'A calm, premium dark interface for everyday focus',
+    appBg: 'bg-[#090d16] text-[#edf2ff] font-sans selection:bg-[#7c9cff] selection:text-[#07101f]',
+    devBar: 'bg-[#111827] text-[#eaf0ff] border-b border-white/10 font-medium',
+    header: 'bg-[#111827]/95 text-[#edf2ff] border border-white/10 shadow-xl rounded-3xl',
+    card: 'bg-[#111827] border border-white/[0.08] shadow-lg rounded-3xl',
+    cardInner: 'bg-[#182235] border border-white/[0.08] hover:border-[#8aa7ff]/35 transition-all rounded-2xl',
+    textMain: 'text-[#edf2ff]', textMuted: 'text-[#8d9bb5]', textAccent: 'text-[#9bb4ff]', textWarning: 'text-[#f2c879]',
+    input: 'bg-[#0c1422] border border-white/10 text-[#edf2ff] placeholder:text-[#71809a] focus:border-[#829fff] rounded-2xl px-4',
+    btnPrimary: 'bg-[#8da8ff] text-[#091326] hover:bg-[#a9bcff] shadow-md rounded-2xl font-bold transition-all',
+    btnWarning: 'bg-[#26334a] text-[#d8e2ff] border border-white/10 hover:bg-[#34435e] rounded-2xl font-semibold',
+    fontHeading: 'font-sans tracking-tight', borderAccent: 'border-white/10', badge: 'bg-[#263653] text-[#c6d5ff] border border-white/10 rounded-full'
+  },
+  iosPearl: {
+    id: 'iosPearl', name: 'Pearl Minimal',
+    desc: 'Bright, airy surfaces with quiet indigo accents',
+    appBg: 'bg-[#f4f6fb] text-[#182033] font-sans selection:bg-[#c9d5ff] selection:text-[#182033]',
+    devBar: 'bg-white text-[#182033] border-b border-[#e6eaf2] font-medium',
+    header: 'bg-white text-[#182033] border border-[#e6eaf2] shadow-sm rounded-3xl',
+    card: 'bg-white border border-[#e6eaf2] shadow-sm rounded-3xl',
+    cardInner: 'bg-[#f8f9fd] border border-[#e8ebf4] hover:border-[#c4cef0] transition-all rounded-2xl',
+    textMain: 'text-[#182033]', textMuted: 'text-[#7c879c]', textAccent: 'text-[#536fd1]', textWarning: 'text-[#a66b16]',
+    input: 'bg-white border border-[#dfe4ef] text-[#182033] placeholder:text-[#9aa4b6] focus:border-[#7188df] rounded-2xl px-4',
+    btnPrimary: 'bg-[#536fd1] text-white hover:bg-[#405cc0] shadow-sm rounded-2xl font-bold transition-all',
+    btnWarning: 'bg-[#edf0fa] text-[#42517a] border border-[#dfe4ef] hover:bg-[#e2e7f6] rounded-2xl font-semibold',
+    fontHeading: 'font-sans tracking-tight', borderAccent: 'border-[#e2e7f0]', badge: 'bg-[#edf0fa] text-[#4257a2] border border-[#dfe4ef] rounded-full'
+  },
+  apexAurora: {
+    id: 'apexAurora', name: 'Aurora Flow',
+    desc: 'Deep ocean tones with a restrained electric glow',
+    appBg: 'bg-[#07131a] text-[#e5f8f5] font-sans selection:bg-[#55d6c2] selection:text-[#06201d]',
+    devBar: 'bg-[#0d242b] text-[#d9fff8] border-b border-[#55d6c2]/20 font-medium',
+    header: 'bg-gradient-to-br from-[#102b32] to-[#10202c] text-[#e5f8f5] border border-[#55d6c2]/15 shadow-xl rounded-3xl',
+    card: 'bg-[#0d2029] border border-[#55d6c2]/15 shadow-lg rounded-3xl',
+    cardInner: 'bg-[#12303a] border border-[#55d6c2]/10 hover:border-[#55d6c2]/35 transition-all rounded-2xl',
+    textMain: 'text-[#e5f8f5]', textMuted: 'text-[#81a9a7]', textAccent: 'text-[#6de0cd]', textWarning: 'text-[#f4c77a]',
+    input: 'bg-[#081920] border border-[#55d6c2]/20 text-[#e5f8f5] placeholder:text-[#648985] focus:border-[#6de0cd] rounded-2xl px-4',
+    btnPrimary: 'bg-[#6de0cd] text-[#06201d] hover:bg-[#8aebdc] shadow-md rounded-2xl font-bold transition-all',
+    btnWarning: 'bg-[#183a42] text-[#b6f3e9] border border-[#55d6c2]/20 hover:bg-[#214b53] rounded-2xl font-semibold',
+    fontHeading: 'font-sans tracking-tight', borderAccent: 'border-[#55d6c2]/15', badge: 'bg-[#183a42] text-[#b6f3e9] border border-[#55d6c2]/20 rounded-full'
   },
 
   // --- CLASSIC & POP CULTURE THEMES ---
@@ -1742,7 +1737,7 @@ export default function App() {
       geminiKey: local.geminiKey || oldV4.groqKey || "",
       inventory: Array.isArray(local.inventory) ? local.inventory : [],
       dp: local.dp || oldV4.profilePic || "",
-      activeTheme: local.activeTheme || oldV4.activeTheme || "brutalist",
+      activeTheme: local.activeTheme || oldV4.activeTheme || "iosMidnight",
       customTasks: Array.isArray(local.customTasks) && local.customTasks.length > 0 ? local.customTasks : DEFAULT_TASKS,
       customShopItems: ensureShopItems(local.customShopItems),
       enabledFeatures: {
@@ -4888,13 +4883,13 @@ CORE MANNERISMS & ESSENCE:
   // ==========================================
   const renderHabitHub = () => {
     return (
-      <div className="space-y-4 sm:space-y-6 pb-10 animate-in fade-in zoom-in duration-300">
+      <div className="apex-screen apex-screen--home space-y-4 sm:space-y-6 pb-10 animate-in fade-in zoom-in duration-300">
         {/* HERO PROFILE & METRICS CARD (SLEEK MOBILE-FIRST ARCHITECTURE) */}
-        <div className={`p-4 sm:p-6 rounded-2xl sm:rounded-3xl relative overflow-hidden shadow-2xl transition-all ${t.header} border ${t.borderAccent}`}>
+        <div className={`apex-home-hero p-4 sm:p-6 rounded-2xl sm:rounded-3xl relative overflow-hidden shadow-2xl transition-all ${t.header} border ${t.borderAccent}`}>
           <div className="absolute top-0 right-0 w-48 h-48 sm:w-64 sm:h-64 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
 
           {/* Top Profile Row */}
-          <div className="flex items-center justify-between gap-3 relative z-10">
+          <div className="apex-home-profile flex items-center justify-between gap-3 relative z-10">
             <div className="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1">
               <div className={`w-11 h-11 sm:w-14 sm:h-14 flex-shrink-0 rounded-2xl flex items-center justify-center overflow-hidden border shadow-md transition-transform hover:scale-105 ${t.borderAccent} ring-1 ring-current`}>
                 {profile.dp ? (
@@ -4932,7 +4927,7 @@ CORE MANNERISMS & ESSENCE:
           </div>
 
           {/* Balanced 3-Column Metrics Grid (Guaranteed 0 horizontal overflow on mobile) */}
-          <div className="grid grid-cols-4 gap-1.5 sm:gap-3 mt-3.5 pt-3 border-t border-current/15 relative z-10">
+          <div className="apex-home-metrics grid grid-cols-4 gap-1.5 sm:gap-3 mt-3.5 pt-3 border-t border-current/15 relative z-10">
             {/* Star Counter Pill */}
             <div
               onClick={() => setHabitRoute("shop")}
@@ -5003,7 +4998,7 @@ CORE MANNERISMS & ESSENCE:
           {/* Dynamic XP Progress Bar */}
           <div
             onClick={() => isFeatureEnabled("rpgRanks") && setIsRankRoadmapOpen(true)}
-            className="mt-3 cursor-pointer group"
+            className="apex-home-xp mt-3 cursor-pointer group"
             title="Click to view RPG Rank Progression"
           >
             <div className="flex justify-between items-center text-[8px] sm:text-[10px] font-bold uppercase tracking-wider mb-1">
@@ -5108,7 +5103,7 @@ CORE MANNERISMS & ESSENCE:
         })()}
 
         {/* ACTION CARDS GRID (CLEAN 2-COLUMN MOBILE RESPONSIVE) */}
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
+        <div className="apex-home-quick-actions grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
           {/* Focus Chamber */}
           {isFeatureEnabled("focusChamber") && (
           <button
@@ -5322,7 +5317,7 @@ CORE MANNERISMS & ESSENCE:
     const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
     return (
-      <div className="space-y-6 pb-20 max-w-xl mx-auto animate-in fade-in duration-300">
+      <div className="apex-screen apex-screen--level-map space-y-6 pb-20 max-w-xl mx-auto animate-in fade-in duration-300">
         <div className="flex items-center gap-3 sm:gap-4 mb-2 sm:mb-4">
           <button onClick={() => setHabitRoute("hub")} className={`p-2 sm:p-3 tap-effect rounded-xl ${t.cardInner} ${t.textMain}`}><ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" /></button>
           <h2 className={`text-lg sm:text-2xl font-black flex items-center gap-2 ${t.textMain} ${t.fontHeading}`}><Swords className={`w-5 h-5 sm:w-6 sm:h-6 ${t.textAccent}`} /> Level Map</h2>
@@ -5425,16 +5420,16 @@ CORE MANNERISMS & ESSENCE:
     }
 
     return (
-      <div className="space-y-6 pb-20 max-w-2xl mx-auto animate-in slide-in-from-right-4 duration-300">
-        <div className="flex items-center gap-3 sm:gap-4 mb-2 sm:mb-4">
+      <div className="apex-screen apex-screen--tracker apex-tracker-layout space-y-6 pb-20 max-w-2xl mx-auto animate-in slide-in-from-right-4 duration-300">
+        <div className="apex-tracker-header flex items-center gap-3 sm:gap-4 mb-2 sm:mb-4">
           <button onClick={() => { setHabitRoute("arena"); setUnlockedBlankDate(null); }} className={`p-2 sm:p-3 tap-effect rounded-xl ${t.cardInner} ${t.textMain}`}><ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" /></button>
           <h2 className={`text-lg sm:text-2xl font-black ${t.textMain} ${t.fontHeading}`}>{selectedDate}</h2>
           {isToday && <span className={`text-[8px] sm:text-[10px] px-2.5 py-1 font-black tracking-widest uppercase rounded-full ${t.badge} ${t.textAccent} ${t.fontHeading}`}>Active Level</span>}
         </div>
 
-        <div className={`p-5 sm:p-7 rounded-3xl shadow-2xl border ${t.card} ${isPunished ? 'border-red-500/60 bg-red-950/20' : t.borderAccent}`}>
+        <div className={`apex-tracker-card p-5 sm:p-7 rounded-3xl shadow-2xl border ${t.card} ${isPunished ? 'border-red-500/60 bg-red-950/20' : t.borderAccent}`}>
           {/* Progress Header */}
-          <div className="mb-5 sm:mb-6">
+          <div className="apex-tracker-progress mb-5 sm:mb-6">
             <div className={`flex justify-between text-[10px] sm:text-xs font-black mb-2 uppercase tracking-wider ${t.textMain} ${t.fontHeading}`}>
               <span className={`flex items-center gap-1.5 ${t.textMuted}`}><Target size={14} className={t.textAccent} /> Daily Completion</span>
               <span className={t.textAccent}>{xCount} / {maxTasks} ({progressPercent}%)</span>
@@ -5445,7 +5440,7 @@ CORE MANNERISMS & ESSENCE:
           </div>
 
           {/* Task List */}
-          <div className="space-y-3">
+          <div className="apex-tracker-tasks space-y-3">
             {activeTasksToDisplay.map((task: any) => {
               const status = currentDayData.tasks[task.id];
               const canInteract = isToday || (isPast && isEraserActive && status === "O") || isBlankDayUnlocked;
@@ -5480,7 +5475,7 @@ CORE MANNERISMS & ESSENCE:
           </div>
 
           {/* Willpower Star Claim Box */}
-          <div className={`mt-5 sm:mt-6 p-4 sm:p-5 rounded-2xl border transition-all flex flex-col sm:flex-row items-center justify-between gap-4 ${t.cardInner} ${currentDayData.star ? 'border-yellow-400 bg-yellow-400/10 glow-gold-pulse' : 'border-white/10'}`}>
+          <div className={`apex-tracker-star mt-5 sm:mt-6 p-4 sm:p-5 rounded-2xl border transition-all flex flex-col sm:flex-row items-center justify-between gap-4 ${t.cardInner} ${currentDayData.star ? 'border-yellow-400 bg-yellow-400/10 glow-gold-pulse' : 'border-white/10'}`}>
             <div className="flex items-center gap-3">
               <span className="text-3xl animate-float">⭐</span>
               <div>
@@ -5499,7 +5494,7 @@ CORE MANNERISMS & ESSENCE:
         </div>
 
         {/* Daily Summary Card */}
-        <div className={`p-4 sm:p-6 rounded-3xl shadow-xl border ${t.cardInner} ${t.borderAccent}`}>
+        <div className={`apex-tracker-reflection p-4 sm:p-6 rounded-3xl shadow-xl border ${t.cardInner} ${t.borderAccent}`}>
           <div className="flex items-center justify-between mb-3">
             <h3 className={`font-black flex items-center gap-2 text-xs sm:text-sm uppercase tracking-wider ${t.textAccent} ${t.fontHeading}`}><BookOpen size={16} /> Daily Reflection & Notes</h3>
             <button onClick={() => { saveDayData(selectedDate, currentDayData.tasks, currentDayData.reasonForO, summaryInput, currentDayData.star, activeTasksToDisplay); showMessage("Summary Saved! 📝"); }} disabled={!(isToday || isBlankDayUnlocked)} className={`px-3 py-1.5 text-[9px] sm:text-xs font-black uppercase rounded-lg tap-effect ${t.btnPrimary} ${t.fontHeading}`}>SAVE</button>
@@ -5511,7 +5506,7 @@ CORE MANNERISMS & ESSENCE:
   };
 
   const renderShop = () => (
-    <div className="space-y-6 pb-20 max-w-4xl mx-auto animate-in fade-in duration-300">
+    <div className="apex-screen apex-screen--shop space-y-6 pb-20 max-w-4xl mx-auto animate-in fade-in duration-300">
       <div className="flex items-center gap-3 sm:gap-4 mb-2 sm:mb-4">
         <button onClick={() => setHabitRoute("hub")} className={`p-2 sm:p-3 tap-effect rounded-xl ${t.cardInner} ${t.textMain}`}><ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" /></button>
         <h2 className={`text-lg sm:text-2xl font-black flex items-center gap-2 ${t.textMain} ${t.fontHeading}`}><ShoppingCart className={`w-5 h-5 sm:w-6 sm:h-6 ${t.textAccent}`} /> Reward Shop</h2>
@@ -5640,9 +5635,9 @@ CORE MANNERISMS & ESSENCE:
     const estimatedSessions = Math.max(1, Math.ceil(totalFocusMinutes / 25));
 
     return (
-      <div className="space-y-6 pb-20 max-w-4xl mx-auto animate-in fade-in duration-300">
+      <div className="apex-screen apex-screen--analytics apex-analytics-layout space-y-6 pb-20 max-w-4xl mx-auto animate-in fade-in duration-300">
         {/* Header with Rank Badge */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2 sm:mb-4">
+        <div className="apex-analytics-header flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2 sm:mb-4">
           <div className="flex items-center gap-3 sm:gap-4">
             <button onClick={() => setHabitRoute("hub")} className={`p-2 sm:p-3 tap-effect rounded-xl ${t.cardInner} ${t.textMain}`}>
               <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -5675,7 +5670,7 @@ CORE MANNERISMS & ESSENCE:
         </div>
 
         {/* 4-TAB NAVIGATION BAR */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-black/40 border border-white/10 backdrop-blur-md">
+        <div className="apex-analytics-tabs grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-black/40 border border-white/10 backdrop-blur-md">
           <button
             onClick={() => setAnalyticsTab("heatmap")}
             className={`py-2.5 px-3 rounded-xl font-black text-[10px] sm:text-xs uppercase tracking-wider transition-all tap-effect flex items-center justify-center gap-1.5 ${
@@ -5725,7 +5720,7 @@ CORE MANNERISMS & ESSENCE:
         {analyticsTab === "heatmap" && (
           <div className="space-y-6 animate-in fade-in duration-200">
             {/* 4 STREAK & CONSISTENCY KPI TILES */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+            <div className="apex-analytics-kpis grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
               <div className={`p-4 sm:p-5 rounded-3xl relative overflow-hidden shadow-xl ${t.cardInner} border border-orange-500/40 hover-lift`}>
                 <div className="absolute -right-3 -bottom-3 opacity-10 text-orange-500"><Flame size={75} /></div>
                 <span className="text-orange-400 font-black flex items-center gap-1.5 mb-1 uppercase tracking-wider text-[9px] sm:text-xs">
@@ -6212,7 +6207,7 @@ CORE MANNERISMS & ESSENCE:
     const historyItems = allItems.filter((i: any) => i.status !== "active").reverse();
 
     return (
-      <div className="space-y-6 pb-20 max-w-4xl mx-auto animate-in fade-in duration-300">
+      <div className="apex-screen apex-screen--plans space-y-6 pb-20 max-w-4xl mx-auto animate-in fade-in duration-300">
         <div className="flex items-center gap-3 sm:gap-4 mb-2 sm:mb-4">
           <button onClick={() => setHabitRoute("hub")} className={`p-2 sm:p-3 tap-effect rounded-xl ${t.cardInner} ${t.textMain}`}><ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" /></button>
           <h2 className={`text-lg sm:text-2xl font-black flex items-center gap-2 ${t.textMain} ${t.fontHeading}`}><Briefcase className={`w-5 h-5 sm:w-6 sm:h-6 ${t.textAccent}`} /> Ongoing Plan & History</h2>
@@ -6277,7 +6272,7 @@ CORE MANNERISMS & ESSENCE:
   };
 
   const renderVault = () => (
-    <div className="space-y-6 max-w-xl mx-auto pb-20 animate-in fade-in duration-300">
+    <div className="apex-screen apex-screen--data-vault space-y-6 max-w-xl mx-auto pb-20 animate-in fade-in duration-300">
       <div className="flex items-center gap-3 sm:gap-4 mb-2 sm:mb-4">
         <button onClick={() => setHabitRoute("hub")} className={`p-2 sm:p-3 tap-effect rounded-xl ${t.cardInner} ${t.textMain}`}><ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" /></button>
         <h2 className={`text-lg sm:text-2xl font-black flex items-center gap-2 ${t.textMain} ${t.fontHeading}`}><Download className={`w-5 h-5 sm:w-6 sm:h-6 ${t.textAccent}`} /> Data Vault</h2>
@@ -6303,7 +6298,7 @@ CORE MANNERISMS & ESSENCE:
   );
 
   const renderCoach = () => (
-    <div className="flex flex-col h-[75vh] max-w-2xl mx-auto animate-in fade-in duration-300">
+    <div className="apex-screen apex-screen--coach flex flex-col h-[75vh] max-w-2xl mx-auto animate-in fade-in duration-300">
       <div className="flex items-center justify-between gap-3 sm:gap-4 mb-2 sm:mb-4">
         <div className="flex items-center gap-3 sm:gap-4">
           <button onClick={() => setHabitRoute("hub")} className={`p-2 sm:p-3 tap-effect rounded-xl ${t.cardInner} ${t.textMain}`}><ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" /></button>
@@ -6370,10 +6365,10 @@ CORE MANNERISMS & ESSENCE:
     const quoteOfTheDay = MORNING_QUOTES[new Date().getDate() % MORNING_QUOTES.length];
 
     return (
-      <div className="space-y-6 sm:space-y-8 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
+      <div className="apex-screen apex-screen--brain-home apex-brain-layout space-y-6 sm:space-y-8 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
 
         {/* DAILY PROTOCOL QUOTE BANNER */}
-        <div className={`p-5 sm:p-7 rounded-3xl relative overflow-hidden shadow-2xl border ${t.cardInner} ${t.borderAccent} hover-lift`}>
+        <div className={`apex-brain-quote p-5 sm:p-7 rounded-3xl relative overflow-hidden shadow-2xl border ${t.cardInner} ${t.borderAccent} hover-lift`}>
           <div className="flex items-center gap-2 mb-3">
             <span className={`text-[10px] sm:text-xs font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${t.badge} flex items-center gap-1.5`}>
               <Zap size={13} className="animate-pulse" /> PROTOCOL INITIATED
@@ -6385,7 +6380,7 @@ CORE MANNERISMS & ESSENCE:
         </div>
 
         {/* GLOBAL DEADLINE & PACE */}
-        <div className={`p-6 sm:p-8 rounded-3xl shadow-2xl border ${t.card} ${t.borderAccent}`}>
+        <div className={`apex-brain-deadline p-6 sm:p-8 rounded-3xl shadow-2xl border ${t.card} ${t.borderAccent}`}>
           <div className={`flex justify-between items-center mb-5 border-b pb-3 ${t.borderAccent}`}>
             <h2 className={`text-xs sm:text-sm font-black uppercase tracking-widest flex items-center gap-2 ${t.textAccent} ${t.fontHeading}`}>
               <Clock size={16} /> GLOBAL DEADLINE & VELOCITY
@@ -6393,7 +6388,7 @@ CORE MANNERISMS & ESSENCE:
             <span className={`text-[9px] sm:text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full ${t.badge}`}>STRATEGY ENGINE</span>
           </div>
 
-          <div className="flex justify-between items-end gap-4">
+          <div className="apex-brain-stats flex justify-between items-end gap-4">
             <div className="flex flex-col">
               <label className={`text-[10px] sm:text-xs font-black uppercase tracking-widest mb-1.5 ${t.textMuted} ${t.fontHeading}`}>REMAINING TIMELINE</label>
               <div className={`flex items-baseline gap-2 border-b-2 border-transparent transition-colors focus-within:${t.borderAccent}`}>
@@ -6415,7 +6410,7 @@ CORE MANNERISMS & ESSENCE:
           </div>
 
           {brain.stagingTopics.length > 0 && (
-            <div className={`mt-6 sm:mt-8 p-5 rounded-2xl border ${t.cardInner} ${t.borderAccent} hover-lift`}>
+            <div className={`apex-brain-target mt-6 sm:mt-8 p-5 rounded-2xl border ${t.cardInner} ${t.borderAccent} hover-lift`}>
               <div className="flex justify-between items-center mb-2">
                 <h3 className={`text-[10px] sm:text-xs font-black uppercase tracking-widest ${t.textAccent} ${t.fontHeading}`}>CURRENT STRIKE TARGET</h3>
                 <span className={`text-[9px] sm:text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full ${t.badge} ${t.fontHeading}`}>{brain.stagingTopics[0].category}</span>
@@ -6611,7 +6606,7 @@ CORE MANNERISMS & ESSENCE:
   };
 
   const renderBrainStudy = () => (
-    <div className="space-y-6 sm:space-y-8 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
+    <div className="apex-screen apex-screen--study-queue space-y-6 sm:space-y-8 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
       <div className={`p-4 sm:p-7 rounded-2xl sm:rounded-3xl shadow-2xl border ${t.card} ${t.borderAccent}`}>
         <div className={`flex justify-between items-center mb-4 sm:mb-6 border-b pb-3 ${t.borderAccent}`}>
            <h3 className={`font-black uppercase tracking-widest flex items-center gap-2 text-xs sm:text-sm ${t.textAccent} ${t.fontHeading}`}>
@@ -6746,7 +6741,7 @@ CORE MANNERISMS & ESSENCE:
   );
 
   const renderBrainHistory = () => (
-    <div className="space-y-6 sm:space-y-8 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
+    <div className="apex-screen apex-screen--study-history space-y-6 sm:space-y-8 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
       <div className={`p-5 sm:p-7 rounded-3xl shadow-2xl border ${t.card} ${t.borderAccent}`}>
         <h3 className={`font-black uppercase tracking-widest mb-5 sm:mb-6 flex items-center gap-2 text-xs sm:text-sm border-b pb-3 ${t.textAccent} ${t.fontHeading} ${t.borderAccent}`}>
           <History size={16} /> ONGOING SPACED REPETITION CYCLES
@@ -6816,7 +6811,7 @@ CORE MANNERISMS & ESSENCE:
     if (expandedWisdomCategory) {
       const filteredNotes = brain.wisdomNotes.filter((n: any) => n.category === expandedWisdomCategory);
       return (
-        <div className="space-y-4 sm:space-y-6 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
+        <div className="apex-screen apex-screen--wisdom space-y-4 sm:space-y-6 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
           <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
             <button onClick={() => setExpandedWisdomCategory(null)} className={`p-2.5 sm:p-3 tap-effect rounded-xl ${t.btnPrimary}`}><ChevronLeft size={20} className="stroke-[3]"/></button>
             <h2 className={`text-lg sm:text-xl font-black uppercase tracking-widest flex items-center gap-2 ${t.textMain} ${t.fontHeading}`}><FolderOpen size={20} className={t.textAccent} /> {expandedWisdomCategory}</h2>
@@ -6894,7 +6889,7 @@ CORE MANNERISMS & ESSENCE:
     if (expandedVaultCategory) {
       const notesInCat = brain.vaultNotes.filter((n: any) => n.category === expandedVaultCategory);
       return (
-        <div className="space-y-4 sm:space-y-6 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
+        <div className="apex-screen apex-screen--vault space-y-4 sm:space-y-6 pb-20 animate-in fade-in duration-300 max-w-4xl mx-auto">
           <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
             <button onClick={() => setExpandedVaultCategory(null)} className={`p-2.5 sm:p-3 tap-effect rounded-xl ${t.btnPrimary}`}><ChevronLeft size={20} className="stroke-[3]"/></button>
             <h2 className={`text-lg sm:text-xl font-black uppercase tracking-widest flex items-center gap-2 ${t.textMain} ${t.fontHeading}`}><FolderOpen size={20} className={t.textAccent} /> {expandedVaultCategory}</h2>
@@ -6992,7 +6987,7 @@ CORE MANNERISMS & ESSENCE:
       const enabledCount = FEATURE_METADATA.filter((f) => isFeatureEnabled(f.key)).length;
       const grouped = visibleFeatures.reduce((a: Record<string, typeof FEATURE_METADATA>, f) => { (a[f.categoryLabel] ||= []).push(f); return a; }, {});
       return (
-        <div className="space-y-5 max-w-3xl mx-auto pb-24 animate-in fade-in duration-300">
+        <div className="apex-screen apex-screen--settings space-y-5 max-w-3xl mx-auto pb-24 animate-in fade-in duration-300">
           <div className="flex items-center gap-3 sm:gap-4">
             <button onClick={() => setSettingsRoute("menu")} className={`p-2.5 sm:p-3 tap-effect rounded-xl ${t.cardInner} ${t.textMain}`}><ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" /></button>
             <div>
@@ -7217,7 +7212,7 @@ CORE MANNERISMS & ESSENCE:
   };
 
   const renderBrainUrge = () => (
-    <div className="space-y-8 sm:space-y-10 pb-20 pt-4 text-center max-w-md mx-auto animate-in fade-in duration-300">
+    <div className="apex-screen apex-screen--urge space-y-8 sm:space-y-10 pb-20 pt-4 text-center max-w-md mx-auto animate-in fade-in duration-300">
       <h2 className={`text-xl sm:text-2xl font-black uppercase tracking-widest flex justify-center items-center gap-2 sm:gap-3 ${t.textMain} ${t.fontHeading}`}><ShieldAlert className={`${t.textAccent} stroke-[3]`} size={28} /> INTERCEPTOR</h2>
       <p className={`font-black uppercase tracking-widest text-[9px] sm:text-[10px] px-4 sm:px-8 leading-relaxed ${t.textMuted} ${t.fontHeading}`}>Trigger this emergency protocol if you are about to break discipline. A friction timer will cool your impulse.</p>
 
@@ -7553,7 +7548,6 @@ CORE MANNERISMS & ESSENCE:
     setBox2Input("");
     showMessage("🏆 Logged in Box 2: Victory registered! Keep crushing it.");
   };
-
   const removeBox2Achievement = (index: number) => {
     const current = getSelectedTwoBox();
     const updated = {
@@ -7895,7 +7889,7 @@ One short, electrifying sentence of raw motivation.`;
     ];
 
     return (
-      <div className="space-y-4 max-w-3xl mx-auto pb-24 sm:pb-28 animate-in fade-in duration-300">
+      <div className="apex-screen apex-screen--krishna space-y-4 max-w-3xl mx-auto pb-24 sm:pb-28 animate-in fade-in duration-300">
         {/* DIVINE HEADER CARD */}
         <div className="relative overflow-hidden rounded-3xl p-5 sm:p-7 border-2 border-amber-400/40 bg-gradient-to-br from-[#0b1b3a]/95 via-[#081326]/95 to-[#040814]/98 shadow-[0_10px_40px_rgba(0,0,0,0.6),inset_0_0_30px_rgba(251,191,36,0.08)] backdrop-blur-2xl">
           {/* Celestial background radiance */}
@@ -9766,12 +9760,20 @@ One short, electrifying sentence of raw motivation.`;
   // TOP BAR & APP WRAPPER (MOBILE-FIRST ARCHITECTURE)
   // ==========================================
   return (
-    <div className={`min-h-screen ${t.appBg} ${t.fontHeading} transition-colors duration-500 relative overflow-x-hidden`}>
+    <div data-apex-theme={profile.activeTheme || "iosMidnight"} data-apex-mode={appMode} className={`apex-premium-shell min-h-screen ${t.appBg} ${t.fontHeading} transition-colors duration-500 relative overflow-x-hidden`}>
       {/* FLOATING TOP MODE CAPSULE (MOBILE ERGONOMIC) */}
       {/* 🧭 HEADER NAVIGATION BAR (MODULAR & ADAPTIVE) */}
-      <div className="fixed top-0 left-0 w-full z-40 px-2.5 sm:px-4 pt-[max(env(safe-area-inset-top,0px),0.5rem)] pb-2 bg-black/60 backdrop-blur-2xl border-b border-white/10 flex justify-center items-center">
-        <div className={`flex w-full max-w-md sm:max-w-lg rounded-2xl sm:rounded-3xl p-1 border shadow-2xl shadow-black/40 ${t.cardInner} ${t.borderAccent}`}>
+      <div className="apex-topbar fixed top-0 left-0 w-full z-40 px-2.5 sm:px-4 pt-[max(env(safe-area-inset-top,0px),0.5rem)] pb-2 bg-black/60 backdrop-blur-2xl border-b border-white/10 flex justify-center items-center gap-4">
+        <div className="apex-desktop-brand" aria-label="Apex Mind OS home">
+          <AppLogo className="w-10 h-10" glow={false} />
+          <div className="apex-desktop-brand-copy">
+            <strong>APEX MIND OS</strong>
+            <span>PERSONAL GROWTH WORKSPACE</span>
+          </div>
+        </div>
+        <div className={`apex-mode-switch flex w-full max-w-md sm:max-w-lg rounded-2xl sm:rounded-3xl p-1 border shadow-2xl shadow-black/40 ${t.cardInner} ${t.borderAccent}`}>
           <button
+            aria-pressed={appMode === "habit"}
             onClick={() => setAppMode("habit")}
             className={`flex-1 py-1.5 sm:py-2 text-[9px] sm:text-xs font-black uppercase tracking-wider rounded-xl sm:rounded-2xl transition-all duration-300 tap-effect ${
               appMode === 'habit' ? `${t.btnPrimary} shadow-md` : `${t.textMuted} hover:${t.textMain}`
@@ -9781,6 +9783,7 @@ One short, electrifying sentence of raw motivation.`;
           </button>
           {isFeatureEnabled("secondBrain") && (
             <button
+              aria-pressed={appMode === "brain"}
               onClick={() => setAppMode("brain")}
               className={`flex-1 py-1.5 sm:py-2 text-[9px] sm:text-xs font-black uppercase tracking-wider rounded-xl sm:rounded-2xl transition-all duration-300 tap-effect ${
                 appMode === 'brain' ? `${t.btnPrimary} shadow-md` : `${t.textMuted} hover:${t.textMain}`
@@ -9791,6 +9794,7 @@ One short, electrifying sentence of raw motivation.`;
           )}
           {isFeatureEnabled("myKrishna") && (
             <button
+              aria-pressed={appMode === "krishna"}
               onClick={() => setAppMode("krishna")}
               className={`flex-1 py-1.5 sm:py-2 text-[9px] sm:text-xs font-black uppercase tracking-wider rounded-xl sm:rounded-2xl transition-all duration-300 tap-effect ${
                 appMode === 'krishna'
@@ -9998,7 +10002,7 @@ One short, electrifying sentence of raw motivation.`;
       })()}
 
       {/* MAIN VIEWPORT CONTAINER WITH RESPONSIVE SAFE-AREA PADDING */}
-      <div className="w-full max-w-4xl mx-auto px-3 sm:px-5 pt-20 sm:pt-24 pb-[calc(env(safe-area-inset-bottom,0px)+5.5rem)] relative">
+      <div className="apex-main-viewport w-full max-w-6xl mx-auto px-3 sm:px-5 pt-20 sm:pt-24 pb-[calc(env(safe-area-inset-bottom,0px)+6.5rem)] relative">
         {errorMsg && (
           <div className={`w-full p-3 sm:p-4 mb-4 rounded-2xl flex items-start gap-2.5 shadow-2xl text-[10px] sm:text-xs uppercase tracking-widest bg-red-900/90 backdrop-blur-xl text-white ${t.fontHeading} border border-red-500/40`}>
             <AlertTriangle size={16} className="sm:size-5 mt-0.5 flex-shrink-0 text-red-300" />
@@ -10021,8 +10025,8 @@ One short, electrifying sentence of raw motivation.`;
               {isFeatureEnabled("aiCoach") && habitRoute === "coach" && renderCoach()}
 
               {/* HABIT OS MOBILE BOTTOM NAVIGATION BAR */}
-              <div className={`fixed bottom-0 left-0 w-full border-t z-40 overflow-hidden backdrop-blur-2xl ${t.card} border-white/10`}>
-                <div className="max-w-md sm:max-w-lg mx-auto grid grid-cols-5 px-1 py-1 sm:py-1.5 pb-[calc(env(safe-area-inset-bottom,0px)+6px)]">
+              <div className={`apex-bottom-nav fixed bottom-0 left-0 w-full border-t z-40 overflow-hidden backdrop-blur-2xl ${t.card} border-white/10`}>
+                <div className="apex-bottom-nav-inner max-w-md sm:max-w-lg mx-auto grid grid-cols-5 px-1 py-1 sm:py-1.5 pb-[calc(env(safe-area-inset-bottom,0px)+6px)]">
                   {[
                     { id: 'hub', icon: Trophy, label: 'HUB' },
                     { id: 'arena', icon: Swords, label: 'ARENA', featureKey: "levelMap" },
@@ -10043,6 +10047,7 @@ One short, electrifying sentence of raw motivation.`;
                     return (
                       <button
                         key={tab.id}
+                        aria-current={isActive ? "page" : undefined}
                         onClick={() => tab.onClick ? tab.onClick() : setHabitRoute(tab.id)}
                         className={`flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl transition-all duration-200 tap-effect ${
                           isActive
@@ -10194,8 +10199,8 @@ One short, electrifying sentence of raw motivation.`;
               )}
 
               {/* SECOND BRAIN MOBILE BOTTOM NAVIGATION BAR */}
-              <div className={`fixed bottom-0 left-0 w-full border-t z-40 overflow-hidden backdrop-blur-2xl ${t.card} border-white/10`}>
-                <div className="max-w-md sm:max-w-xl mx-auto grid grid-cols-6 px-1 py-1 sm:py-1.5 pb-[calc(env(safe-area-inset-bottom,0px)+6px)]">
+              <div className={`apex-bottom-nav fixed bottom-0 left-0 w-full border-t z-40 overflow-hidden backdrop-blur-2xl ${t.card} border-white/10`}>
+                <div className="apex-bottom-nav-inner max-w-md sm:max-w-xl mx-auto grid grid-cols-6 px-1 py-1 sm:py-1.5 pb-[calc(env(safe-area-inset-bottom,0px)+6px)]">
                   {[
                     { id: 'dashboard', icon: CalendarIcon, label: 'MISSION' },
                     { id: 'study', icon: Activity, label: 'QUEUE' },
@@ -10206,6 +10211,7 @@ One short, electrifying sentence of raw motivation.`;
                   ].filter((tab: any) => tab.id !== 'urge' || isFeatureEnabled("urgeInterceptor")).map((tab: any) => (
                     <button
                       key={tab.id}
+                      aria-current={brainTab === tab.id ? "page" : undefined}
                       onClick={() => setBrainTab(tab.id)}
                       className={`flex flex-col items-center justify-center gap-0.5 py-1 px-0.5 rounded-xl transition-all duration-200 tap-effect ${
                         brainTab === tab.id
@@ -10230,13 +10236,13 @@ One short, electrifying sentence of raw motivation.`;
       {/* 1. FOCUS CHAMBER & DEEP WORK MODAL */}
       {/* ========================================== */}
       {isFeatureEnabled("focusChamber") && focusState.isOpen && (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/85 backdrop-blur-2xl animate-in fade-in duration-300">
-          <div className={`w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl border-2 ${t.card} ${t.borderAccent} relative overflow-hidden flex flex-col justify-between`}>
+        <div className="apex-focus-overlay fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/85 backdrop-blur-2xl animate-in fade-in duration-300">
+          <div className={`apex-focus-panel w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl border-2 ${t.card} ${t.borderAccent} relative overflow-hidden flex flex-col justify-between`}>
             {/* Ambient Background Glow */}
             <div className="absolute top-0 right-0 w-48 h-48 bg-current opacity-10 rounded-full blur-3xl pointer-events-none -mr-16 -mt-16"></div>
 
             {/* Header / Mode Picker */}
-            <div>
+            <div className="apex-focus-content">
               <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
                 <div className="flex items-center gap-2">
                   <div className={`p-2 rounded-xl border ${t.cardInner} ${t.borderAccent}`}>
@@ -10413,7 +10419,7 @@ One short, electrifying sentence of raw motivation.`;
             </div>
 
             {/* Action Buttons */}
-            <div>
+            <div className="apex-focus-actions">
               <div className="flex items-center gap-3 mb-4">
                 <button
                   onClick={() => setFocusState((prev) => ({ ...prev, isRunning: !prev.isRunning }))}
