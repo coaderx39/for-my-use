@@ -1,0 +1,173 @@
+# Apex Mind OS — Project Handover & Completion Plan
+
+Last reviewed: 2026-12-12
+Active development/testing repository: coaderx39/the-test-subject
+Active testing deployment: prateektest39
+Production repository (do not modify during beta work): coaderx39/for-my-use
+
+## Current verified baseline
+
+- Beta branch: main
+- Beta baseline commit before this handover document: 42503509ceacbf364a4c7b8166d27f186dc60a95
+- Beta deployment reported READY on Vercel and user is actively testing prateektest39.
+- Production main was observed at 3440d330e451efdc98f505a686118a8cc92435e8.
+- No functional source-code changes were made during the initial audit.
+- User reports no current issues while testing prateektest39.
+- A successful deployment is not proof that every feature has passed real-world regression testing.
+
+## Product scope
+
+Apex Mind OS is a student-focused personal productivity system. Major workspaces and feature areas include:
+- Habit OS: habit tracker, Focus Chamber, Analytics, Active Plan, Battle Arena, RPG progression, Reward Shop, settings and Data Vault.
+- Second Brain: study topics, chapter/pace tracking, history, wisdom, vault and Urge Interceptor.
+- My Krishna: devotional/reflection workspace and conversations.
+- Shared platform foundations: local persistence, Firebase/Firestore cloud sync, notifications, themes, responsive layouts and AI Coach/review features.
+
+## Work already visible in beta source (static review, not end-to-end certification)
+
+- Cloud writes are locally applied first, queued, and sent as field patches with merge semantics.
+- Pending cloud patches are merged into incoming Firestore snapshots to reduce overwriting of local changes awaiting acknowledgement.
+- Cloud sync failure shows a single gentle session warning and retains local changes. Automatic retry after connectivity restoration has not yet been verified; this is a priority test.
+- Focus Chamber UI/state exists, including timer modes and session entry points. User's prior requested flip-clock redesign and responsive behaviour are represented in the source, but all interactions still need regression testing.
+- Battle Arena is separated into src/BattleArena.tsx and includes Momentum Run, Full Clear and Consistency Circuit.
+- Dispatcher includes Today, Upcoming, Past Due and Completed views.
+- AI Coach / weekly review and reporting code exists; completeness and reliability of generated analysis still need validation.
+- Analytics includes historical task snapshots and related consistency/perfect-day calculations.
+- Reward Shop, RPG progression, Second Brain, My Krishna, Settings and Vault routes/components exist in the application.
+- src/App.tsx remains a large monolithic file. Avoid broad refactoring during stabilisation.
+
+## Three-phase completion plan
+
+### Phase 1 — Stabilisation and acceptance audit
+1. Confirm beta deployment and build status.
+2. Test sign-in/offline fallback, local persistence, cloud hydration, cloud write queue, reconnect behaviour and multi-device consistency.
+3. Regression-test Focus Chamber: start/pause/resume/reset, timer entry, Pomodoro gating, skip/reward, settings, stats/history, portrait and landscape.
+4. Test Habit Tracker, historical records, task snapshots, streaks, Analytics and Active Plan.
+5. Test AI Coach and weekly review using realistic data; validate formatting, factual grounding and empty/error states.
+6. Test Battle Arena reward eligibility/once-per-day behaviour, Dispatcher date filters, Reward Shop, RPG, Second Brain, My Krishna, Settings and Data Vault.
+7. Check mobile/desktop responsiveness, navigation, notifications and console/build errors.
+8. Record each result as PASS, FAIL or NOT TESTED. Do not claim untested modules are complete.
+
+### Phase 2 — Finish and polish confirmed gaps
+- Fix only confirmed defects or clearly incomplete behaviour.
+- Prioritise data integrity, cloud sync/retry, persistence, duplicate rewards, date/time correctness and broken user flows.
+- Improve AI Coach only where testing reveals missing or unreliable behaviour.
+- Improve performance/accessibility/responsive polish where measurable.
+- Avoid redesigning working areas without a clear reason.
+- Keep changes scoped and test after each coherent batch.
+
+### Phase 3 — Final beta acceptance and production release
+- Run the full regression checklist again.
+- Confirm clean build and deployment.
+- Ask user to approve beta.
+- Only after explicit approval, prepare and transfer the accepted beta changes to production repo coaderx39/for-my-use.
+- Verify production deployment and retain a rollback point.
+
+## Working rules
+
+- Beta first: work only in coaderx39/the-test-subject on main unless a separate branch is explicitly agreed.
+- Do not modify coaderx39/for-my-use (production) until the user explicitly approves release.
+- Do not change unrelated features to fix a narrow issue.
+- Do not infer that a feature works just because its component or route exists.
+- Before any code change, state the intended scope and files. After changes, report commit SHA, deployment status and what the user should test.
+- If a new chat is started, read this file first and continue from the latest checklist state and latest beta commit. Ask the user only for any test results that are not recorded here.
+
+## Current phase status (user-confirmed — 12 December 2026)
+
+- **Phase 1 — Stabilisation and data safety: COMPLETE.** The user confirms Phase 1 was successfully completed in the preceding chat.
+- **Phase 2 — AI intelligence: COMPLETE.** The user confirms app-data retrieval, exact calculations, question understanding, and conversational improvements were completed in the preceding chat.
+- **Active phase: Phase 3 — User experience.** Scope: vocabulary and terminology, navigation, Second Brain, Battle Arena, Focus Chamber, and consistent design.
+- Continue all Phase 3 work in `coaderx39/the-test-subject` (beta) only.
+- Do not modify production repository `coaderx39/for-my-use` until all phases are complete and the user explicitly approves transfer.
+
+## Phase 3 working plan
+
+1. **Vocabulary & clarity:** unify labels, action names, helper text, empty states, and instructions. Prefer clear student-friendly wording; avoid unnecessary military/technical jargon and inconsistent naming.
+2. **Navigation:** review workspace switching, desktop navigation, mobile bottom navigation, back paths, active states, and feature-toggle interactions. Keep navigation predictable and avoid duplicate destinations.
+3. **Second Brain:** improve the study workflow hierarchy across Mission, Queue, History, Wisdom, Vault/notes, and Urge tools; improve scanability, adding/reordering topics, and empty states without changing study scheduling or stored data logic unless a confirmed UX defect requires it.
+4. **Battle Arena:** align its visual language and responsive layout with the rest of the app; make mission progress, eligibility, claimed rewards, and next actions easy to understand. Preserve reward calculations and claim protection.
+5. **Focus Chamber:** refine the timer setup, start/pause/skip controls, mode clarity, stats/history, settings access, and portrait/landscape behaviour. Preserve timer/reward logic and previously accepted flip-clock behaviour.
+6. **Design consistency:** create/reuse consistent spacing, typography, card hierarchy, buttons, badges, borders, focus states, and responsive patterns across these areas and the theme engine.
+7. **Acceptance:** test desktop and mobile layouts, all navigation paths, feature toggles, theme switching, empty/populated states, and regression of existing data/actions. Record PASS / FAIL / NOT TESTED.
+
+## Phase 3 baseline observations (static review)
+
+- The beta app currently uses a large `src/App.tsx` (about 9,300 lines); Battle Arena is a separate `src/BattleArena.tsx` component.
+- The app has a theme engine with many themes; consistency must work across themes rather than only the default.
+- Navigation uses separate workspace modes and different bottom navigation sets for Habit OS and Second Brain. Labels currently mix shorthand (e.g. HUB, ARENA, SHOP, STATS, MISSION, QUEUE, DUMP, URGE) and longer names elsewhere.
+- Second Brain queue/history/wisdom/vault and urge screens are implemented within `src/App.tsx`, not separate files.
+- Focus Chamber is also embedded in `src/App.tsx`; its timer and multiple views are in the same large component.
+- Battle Arena is a separate component with its own visual treatment; alignment with the app-wide theme system needs review.
+- These are static source observations, not yet browser-tested conclusions.
+
+## Working rules
+
+- Beta first: work only in `coaderx39/the-test-subject` on `main` unless a separate branch is explicitly agreed.
+- Do not modify `coaderx39/for-my-use` (production) until the user explicitly approves release.
+- Preserve working features, business logic, user data, and previous accepted redesign decisions.
+- Avoid broad refactoring of `src/App.tsx`; prefer contained UI-only edits and separate component styling where safe.
+- Do not claim a feature works just because its component or route exists.
+- After each coherent batch, report commit SHA, deployment status, and the simple user-facing areas to check.
+
+## Phase 3 implementation update — 12 December 2026
+
+Phase 3 implementation has been carried out in the beta repository through commit `faf0149aedc9e44a9193209ec1b82bd0d65f215b`.
+
+Completed source changes:
+- Habit OS and Second Brain mobile navigation labels clarified; accessible names and active-page semantics added.
+- Level Map navigation label changed to **Calendar** to distinguish it from the separate Battle Arena feature.
+- Second Brain study queue/category controls improved for keyboard use; user-entered topic and note text no longer receives forced uppercase styling.
+- Second Brain empty states and note-search/capture prompts rewritten in plain language; Urge support copy made calmer and more direct.
+- Battle Arena hero and supporting panels now use the active app theme; mission layout, progress/status labels, and readable text sizing improved.
+- Focus Chamber dialog semantics, selected-mode/range states, and icon-button accessible names improved.
+- Shared responsive CSS adds clearer keyboard focus, reduced-motion handling, and landscape viewport refinements.
+
+Preservation:
+- No study scheduling/revision calculation, reward amount/eligibility, timer/reward logic, profile data, or saved records were intentionally changed.
+- Production repository `coaderx39/for-my-use` remains untouched.
+
+Verification status:
+- Static source checks confirm the intended UI/accessibility changes are present.
+- Vercel staging deployment for source commit `faf0149aedc9e44a9193209ec1b82bd0d65f215b` is READY: `https://prateektest39-ong990jxr-coaderx39-1950.vercel.app` (deployment `dpl_ALEhtd8n8e5bvqiLUUx9G2XUa6Zu`).
+- Vercel reported **Compiled successfully** and **Build Completed**.
+- GitHub Actions run `48980915997` remains in progress at dependency installation; Vercel's own production build has already passed.
+- Browser/device interaction testing is not yet complete. The Phase 3 implementation is complete in source, while final visual/interaction acceptance remains pending desktop/mobile checks.
+
+## Phase 4 implementation update — 12 December 2026
+
+Phase 4 implementation changes are committed to beta `main`:
+- `ec9ac7efec5d8a009448af4a38cce93cc0b97538` — main Phase 4 feature and UX improvements.
+- `3d8ff53b474a024d74c15c340442ffb42724f391` — Settings, theme and My Krishna reliability improvements.
+
+Completed:
+- Second Brain: aligned the Move to Study Queue checkmark and button sizing with the adjacent Focus action.
+- Level Map renamed **Progress Calendar** throughout user-facing labels; calendar action renamed **Go to Today**.
+- Dispatcher renamed **My Schedule**. Notification copy now accurately states that browser alerts work while the app is open; no background Web Push capability is claimed.
+- Schedule event creation, filters and event history remain on the existing data model.
+- RPG: rank/XP progress control is keyboard accessible.
+- Reward Shop: purchased item expiry begins at the actual purchase time instead of midnight at the start of the day.
+- Oracle: searches the selected Wisdom or saved-notes collection, gives clear empty-state responses, limits prompt context, treats notes as reference material, and avoids guessing when notes lack an answer.
+- My Krishna: avoids repeated sends while a response is pending, sends only the latest 24 messages as AI context while retaining full saved conversation history, and uses clearer connection-error copy and accessible input labels.
+- Settings renamed from Command Center; Feature Control Center renamed Manage Features; feature filters and theme selection expose their selected state.
+- Data Vault validates reversed date ranges and labels the download as an HTML report; its page continues to clearly state that it is a Habit Tracker report, not a complete app backup.
+
+Preservation:
+- No database schema migration or record deletion was introduced.
+- Existing schedule, rank, XP, stars, reward inventory, Krishna conversation history, settings and theme data formats remain intact.
+- Production repository `coaderx39/for-my-use` remains untouched.
+
+Verification:
+- Static source checks confirm the above changes are present.
+- GitHub Actions run `48982347841` is still in progress at dependency installation; its build step has not started yet.
+- Vercel Git integration produced a READY beta-project deployment for the first Phase 4 source batch `ec9ac7e...`: `https://prateektest39-8bvgdevwv-coaderx39-1950.vercel.app`. This deployment does not include the follow-up Settings/My Krishna changes in `3d8ff53...`.
+- A fresh deployment for `3d8ff53...` could not be created because the Vercel deployment API reached the team's daily limit (HTTP 402, retry after 24 hours).
+- GitHub Actions run `48982448058` is currently in progress at dependency installation for the handover update commit; the build step has not started.
+- Therefore Phase 4 source implementation is complete, but final build/deployment and interactive acceptance remain pending. Do not describe Phase 4 as fully tested or release-ready until the latest source builds and the updated preview is checked.
+
+## Current stopping point
+
+- Phase 1 and Phase 2 remain user-confirmed complete.
+- Phase 3 source implementation is complete through `faf0149...`; previous staging build succeeded, and user reported the app is working well.
+- Phase 4 source implementation is complete through `3d8ff53b474a024d74c15c340442ffb42724f391`; the first batch `ec9ac7e...` has a READY beta-project deployment, while the latest Settings/My Krishna batch still needs its own build and preview due Vercel's daily deployment API limit.
+- Next: finish CI/build verification, obtain the Phase 4 staging preview when deployment quota resets, and complete final Phase 5 regression/mobile/data-safety/performance checks. Production remains untouched.
+- Last known Phase 3 staging preview: `https://prateektest39-ong990jxr-coaderx39-1950.vercel.app`.
