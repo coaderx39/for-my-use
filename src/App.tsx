@@ -4276,10 +4276,10 @@ Rules:
             {/* Star Counter Pill */}
             <div
               onClick={() => setHabitRoute("shop")}
-              className={`p-1.5 sm:p-3 rounded-xl sm:rounded-2xl flex flex-col sm:flex-row items-center sm:justify-center text-center sm:text-left gap-0.5 sm:gap-2.5 border tap-effect cursor-pointer glow-gold-pulse ${t.cardInner} ${t.borderAccent}`}
+              className={`p-1.5 sm:p-3 rounded-xl sm:rounded-2xl flex flex-col sm:flex-row items-center sm:justify-center text-center sm:text-left gap-0.5 sm:gap-2.5 border tap-effect cursor-pointer ${t.cardInner} ${t.borderAccent}`}
               title="Reward Shop & Stars Wallet"
             >
-              <span className="text-sm sm:text-2xl animate-float">⭐</span>
+              <span className="text-sm sm:text-2xl">⭐</span>
               <div className="min-w-0">
                 <span className={`text-[11px] sm:text-lg font-black block leading-none ${t.textWarning} ${t.fontHeading}`}>{profile.stars}</span>
                 <span className={`text-[6px] sm:text-[9px] font-bold uppercase tracking-wider block mt-0.5 ${t.textMuted}`}>Stars</span>
